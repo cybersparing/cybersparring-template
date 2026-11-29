@@ -2,6 +2,8 @@
 
 > **Status: PROTOTYP** · Markdown + YAML · Bez wtyczek Obsidiana
 
+Zacznij od [instrukcji rozpoczęcia pracy](START-HERE.md). Zobacz też [stronę CyberSparring](https://cybersparring.eu/) i [katalog scenariuszy](SCENARIO-CATALOG.md).
+
 # Praca lokalna w Obsidianie
 Jeśli pracujesz na lokalnej kopii szablonu, w Obsidianie może być wygodniej. Otwierasz cały folder ćwiczenia i masz w jednym miejscu drzewo plików, edytor Markdown oraz podgląd notatek. Dzięki temu łatwo przechodzisz między instrukcją, dokumentacją swojej roli i plikami do wspólnego przeglądu.
 
@@ -22,7 +24,7 @@ Otwórzcie [repozytorium CyberSparring](https://github.com/cybersparing/cyberspa
 
 ## Uzupełnijcie dane ćwiczenia
 
-1. Weźcie numer edycji i temat z Moodle. Połączcie numer edycji z numerem swojej sekcji, np. `CS-01-S02` oznacza CyberSparring 1, sekcja 2.
+1. Weźcie wspólny identyfikator sesji i temat przydzielone przez organizatora. Możecie użyć [skryptu inicjalizacji](START-HERE.md) lub uzupełnić identyfikator i temat ręcznie w następnym kroku.
 2. W obu kopiach zamieńcie `CS-XXXX` na swój CS-ID w `session.yaml`, w nagłówkach YAML dokumentów z polem `session_id` oraz w `common/rules.md`. Możecie użyć funkcji **Zamień w plikach** w edytorze. W `session.yaml` wpiszcie temat w polu `scenario`. Używajcie tego samego CS-ID w kolejnych dokumentach.
 3. **![BLUE](assets/icons/blue.svg) BLUE** dokumentuje pracę w `blue/` i `joint/hardening-observations-blue.md`. **![RED](assets/icons/red.svg) RED** dokumentuje pracę w `red/` i `joint/pentest-preparation-notes-red.md`. W trybie **black box** dokumentację BLUE udostępnijcie RED podczas wspólnego przeglądu.
 

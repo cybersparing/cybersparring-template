@@ -31,6 +31,20 @@ REQUIRED = {"schema", "type", "team", "id", "session_id"}
 REF_FIELDS = {"test_case_id", "related_test_ids", "related_step_ids", "related_finding_ids", "related_hardening_ids"}
 PLACEHOLDERS = ("[uzupełnij]", "[opis]", "[cel", "[co ", "[system", "[metoda", "[wynik", "[fakt", "[ścieżki", "[krótki", "[spodziewany", "[rzeczywisty")
 SKIP_PARTS = {".git", ".obsidian", ".trash", "__pycache__", "sklad-sekcji.yaml", "sklad-sekcji.example.yaml"}
+REFERENCE_DOCS = {
+    "BLUE.md",
+    "JOINT.md",
+    "LAB-SETUP.md",
+    "RED.md",
+    "RULES.md",
+    "SCENARIO-CATALOG.md",
+    "START-HERE.md",
+    "STUDENT-GUIDE.md",
+    "scenarios/CS-APP-WEB-OWASP-01.md",
+    "scenarios/CS-APP-WEB-OWASP-02.md",
+    "scenarios/CS-SRV-LINUX-GENERAL.md",
+    "scenarios/CS-SRV-WEB-GENERAL.md",
+}
 CS_ID_PATTERN = re.compile(r"CS-(0[1-9]|[1-9][0-9])-S(0[1-9]|[1-9][0-9])")
 
 def read_frontmatter(path):
@@ -90,7 +104,7 @@ def main():
         if any(part in SKIP_PARTS for part in p.relative_to(ROOT).parts):
             continue
         rel = p.relative_to(ROOT).as_posix()
-        if rel == "README.md" or rel.endswith("/README.md"):
+        if rel == "README.md" or rel.endswith("/README.md") or rel in REFERENCE_DOCS:
             continue
         try:
             data, body = read_frontmatter(p)
