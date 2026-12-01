@@ -13,9 +13,9 @@ def prepare(lang, output):
     if not source.is_dir():
         raise ValueError('Run this script from the original bilingual template.')
     shutil.copytree(source, dest)
-    for folder in ('assets','scripts'):
+    for folder in ('scripts',):
         shutil.copytree(ROOT / folder, dest / folder, dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__'))
-    for name in ('session.yaml','requirements.txt','sklad-sekcji.example.yaml','.gitignore'):
+    for name in ('requirements.txt','.gitignore'):
         shutil.copy2(ROOT / name, dest / name)
     session = yaml.safe_load((dest / 'session.yaml').read_text(encoding='utf-8'))
     session['language'] = lang
