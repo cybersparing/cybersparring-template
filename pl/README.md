@@ -1,5 +1,7 @@
 # CyberSparring — szablon v0.2
 
+[![Polski](assets/icons/lang-pl-active.svg)](README.md) [![English (US)](assets/icons/lang-en.svg)](https://github.com/cybersparing/cybersparring-template/blob/main/en/README.md)
+
 [START-HERE — zacznij tutaj](START-HERE.md) · [Instrukcja uczestnika](STUDENT-GUIDE.md) · [HANDOVER](HANDOVER.md) · [Scenariusze](SCENARIO-CATALOG.md) · [FAQ](FAQ.md) · [Samouczek SQLite](examples/sqlite-security/README.md)
 
 Pracuj w prywatnej kopii językowej przygotowanej skryptem prepare_workspace.py. Możesz otworzyć cały folder roboczy jako skarbiec Obsidiana; wtyczki nie są wymagane. Nie używaj starego ZIP v0.1 do sesji v0.2. BLUE i RED pracują osobno. Po JOINT eksportuj PDF i ZIP zgodnie z START-HERE.
@@ -29,12 +31,15 @@ Skrypty uruchamiaj przez `python` (w razie potrzeby `py -3` w Windows). Pełne p
 
 CyberSparring to rozwijający się projekt edukacyjny. Twoje uwagi i pomysły są mile widziane!
 
-W sekcji [GitHub Issues](https://github.com/cybersparing/cybersparring-template/issues) możesz:
+Wybierz szablon w [GitHub Issues → New issue](https://github.com/cybersparing/cybersparring-template/issues/new/choose):
 
-- zgłaszać błędy i problemy z szablonem,
-- wskazywać niejasne instrukcje lub brakujące informacje,
-- proponować usprawnienia,
-- proponować nowe scenariusze i funkcjonalności.
+| Typ zgłoszenia | Etykieta | Przeznaczenie |
+|---|---|---|
+| Bug report | `bug` | Błąd w szablonie lub przykładzie. |
+| Documentation | `documentation` | Niejasna, błędna lub niekompletna instrukcja. |
+| Question | `question` | Ogólne pytanie dotyczące CyberSparring. |
+| Improvement | `enhancement` | Propozycja usprawnienia. |
+| New idea | `idea` | Pomysł na nowy scenariusz, funkcjonalność lub rozwój projektu. |
 
 Przed dodaniem zgłoszenia sprawdź, czy podobne już istnieje.
 

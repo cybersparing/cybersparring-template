@@ -1,5 +1,7 @@
 # CyberSparring — template v0.2
 
+[![Polski](assets/icons/lang-pl.svg)](https://github.com/cybersparing/cybersparring-template/blob/main/pl/README.md) [![English (US)](assets/icons/lang-en-active.svg)](README.md)
+
 [START-HERE](START-HERE.md) · [Student guide](STUDENT-GUIDE.md) · [HANDOVER](HANDOVER.md) · [Scenarios](SCENARIO-CATALOG.md) · [FAQ](FAQ.md) · [SQLite walkthrough](examples/sqlite-security/README.md)
 
 Use a private language workspace created with prepare_workspace.py. Open the workspace as an Obsidian vault if desired; no plugins required. Do not use the old v0.1 ZIP with v0.2 sessions. BLUE and RED work separately. After JOINT export PDF and ZIP as described in START-HERE.
@@ -29,12 +31,15 @@ Run the scripts with `python` (or `py -3` on Windows if necessary). The paths an
 
 CyberSparring is an evolving educational project. Your feedback and ideas are welcome!
 
-You can use [GitHub Issues](https://github.com/cybersparing/cybersparring-template/issues) to:
+Choose a template in [GitHub Issues → New issue](https://github.com/cybersparing/cybersparring-template/issues/new/choose):
 
-- report bugs or problems with the template,
-- point out unclear instructions or missing information,
-- suggest improvements,
-- propose new scenarios and features.
+| Type | Label | Purpose |
+|---|---|---|
+| Bug report | `bug` | Report a bug in the template or example. |
+| Documentation | `documentation` | Unclear, incorrect or incomplete instructions. |
+| Question | `question` | Ask a general question about CyberSparring. |
+| Improvement | `enhancement` | Suggest an improvement. |
+| New idea | `idea` | Propose a new scenario, feature or direction. |
 
 Before submitting an issue, check whether a similar one already exists.
 

@@ -19,3 +19,6 @@ Choose an OS compatible with scenario requirements and the available hypervisor.
 Yes, if the scenario permits it. It is not required. Prefer a simple portable deployment; justify any additional container layer. BLUE is responsible for container startup, persistent configuration and service availability from outside the VM within the isolated lab. Docker inside a VM does not inherently require nested virtualization. RED should not deploy or repair BLUE's environment.
 
 [HANDOVER](HANDOVER.md) · [Student guide](STUDENT-GUIDE.md)
+
+## Where can I ask a question?
+Check this FAQ and [existing issues](https://github.com/cybersparing/cybersparring-template/issues) first. If you cannot find an answer, choose [New issue → Question](https://github.com/cybersparing/cybersparring-template/issues/new/choose). You can write in English or Polish. Do not publish private team records, passwords or test results. For questions about your specific class or target, contact your instructor privately.

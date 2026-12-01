@@ -19,3 +19,6 @@ Wybierz system zgodny z wymaganiami scenariusza oraz dostępnym hypervisorem. W 
 Tak, jeżeli scenariusz na to pozwala. Nie jest to wymagane. Wybierz możliwie proste i przenośne rozwiązanie; dodatkowa warstwa kontenerowa powinna mieć uzasadnienie. BLUE odpowiada za uruchomienie kontenerów, trwałą konfigurację i dostępność usługi spoza VM w izolowanej sieci. Docker w VM nie wymaga z zasady wirtualizacji zagnieżdżonej. RED nie powinien konfigurować ani naprawiać środowiska BLUE.
 
 [HANDOVER](HANDOVER.md) · [Instrukcja uczestnika](STUDENT-GUIDE.md)
+
+## Gdzie mogę zadać pytanie dotyczące CyberSparring?
+Najpierw sprawdź FAQ i [istniejące zgłoszenia](https://github.com/cybersparing/cybersparring-template/issues). Jeśli nie ma odpowiedzi, wybierz [New issue → Question](https://github.com/cybersparing/cybersparring-template/issues/new/choose). Możesz pisać po polsku lub angielsku. Nie publikuj prywatnej dokumentacji, haseł ani wyników testów. W sprawach dotyczących konkretnych zajęć lub celu skontaktuj się prywatnie z prowadzącym.
