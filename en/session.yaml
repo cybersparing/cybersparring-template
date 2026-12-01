@@ -1,0 +1,16 @@
+schema: cybersparring/v0.2
+session_id: CS-XXXX
+session_kind: exercise
+language: en
+role: null
+team_id: null
+scenario: null
+mode: null
+red_mode: null
+model: black-box
+red_id: null
+blue_id: null
+started_at: null
+review_at: null
+consent_for_research: false
+notes: ""

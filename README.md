@@ -1,6 +1,6 @@
 # CyberSparring
 
-[![Polski](assets/icons/lang-pl.svg)](pl/README.md) [![English (US)](assets/icons/lang-en.svg)](en/README.md)
+[![Polski](pl/assets/icons/lang-pl.svg)](pl/README.md) [![English (US)](pl/assets/icons/lang-en.svg)](en/README.md)
 
 Praktyczne ćwiczenia cyberbezpieczeństwa / Practical cybersecurity exercises.
 
@@ -26,7 +26,7 @@ Wybierz `--lang en` dla wersji angielskiej. / Choose `--lang en` for English. Op
 [PL — SQLite](pl/examples/sqlite-security/README.md) | [EN-US — SQLite](en/examples/sqlite-security/README.md)
 
 ## Migracja / Migration
-The v0.2 working format uses consolidated logs and optional artifacts. Existing v0.1 sessions should keep their original template and scripts; do not mix the formats. Old links to general instructions redirect to language versions.
+The v0.2 working format uses consolidated logs and optional artifacts. Existing v0.1 sessions should keep their original template and scripts; do not mix the formats. All learning materials, including scenarios and examples, are in the language folders. / Wszystkie materiały dydaktyczne, w tym scenariusze i przykłady, znajdują się w katalogach językowych.
 
 ## Uwagi i pomysły / Feedback and ideas
 
