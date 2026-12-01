@@ -1,5 +1,4 @@
-# BLUE — Chroń
+# BLUE — działaj i weryfikuj
+Uzupełnij environment, hardening-log, known-vulnerabilities i summary w blue/. Zapisuj rzeczywiste działania i sprawdzenia. Przekaż wyłącznie common/ zgodnie z HANDOVER.
 
-BLUE jest partnerem RED. Analizuj system, projektuj i wdrażaj zabezpieczenia, sprawdzaj ich skuteczność. Dokumentuj decyzje, dowody, ograniczenia i świadomie pozostawione słabości, jeśli scenariusz na to pozwala.
-
-[Instrukcja uczestnika](STUDENT-GUIDE.md) · [Scenariusze](SCENARIO-CATALOG.md) · [Laboratorium](LAB-SETUP.md)
+[START-HERE](START-HERE.md) · [Student guide](STUDENT-GUIDE.md) · [HANDOVER](HANDOVER.md)

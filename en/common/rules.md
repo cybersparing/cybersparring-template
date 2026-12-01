@@ -1,17 +1,12 @@
 ---
-schema: cybersparring/v0.1
+schema: cybersparring/v0.2
 type: rules
-team: info
+team: common
+session_id: CS-XXXX
+artifact_paths: []
 ---
-# Rules of Engagement
-- CS-ID: CS-XXXX
-- Authorized lab boundary:
-- Scenario-specific requirements (if any):
-- Prohibited actions:
-- BLUE preparation window:
-- RED test window:
-- JOINT review:
-- Time zone:
-- Knowledge model: black box / grey box / white box
-
-Freeze BLUE configuration during RED. Do not disclose private BLUE information.
+# Shared rules
+- Authorized environment: [TODO]
+- Boundaries and prohibited actions: [TODO]
+- BLUE/RED/JOINT schedule and time zone: [TODO]
+- Communication channel: [TODO]

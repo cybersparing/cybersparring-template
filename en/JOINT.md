@@ -1,2 +1,4 @@
-# JOINT — Review together
-Compare independent results, discuss discrepancies, remediation and lessons learned. Complete joint records. The goal is mutual learning.
+# JOINT — compare and remediate
+Combine role records, complete joint-review, remediation-log and lessons-learned. Export the report as described in START-HERE.
+
+[START-HERE](START-HERE.md) · [Student guide](STUDENT-GUIDE.md) · [HANDOVER](HANDOVER.md)

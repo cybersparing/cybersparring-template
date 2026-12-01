@@ -1,27 +1,12 @@
 ---
-schema: cybersparring/v0.1
+schema: cybersparring/v0.2
 type: lessons_learned
 team: joint
-id: LESSONS-001
 session_id: CS-XXXX
-phase: review
+artifact_paths: []
 ---
-# LESSONS-001
-
-## Key discoveries
-[description]
-
-## BLUE learning
-[description]
-
-## RED learning
-[description]
-
-## Next round
-[description]
-
-## Template feedback
-[description]
-
-## Collaboration
-[description]
+# Lessons learned
+- What BLUE learned: [TODO]
+- What RED learned: [TODO]
+- Next round improvements: [TODO]
+- Limitations and collaboration: [TODO]

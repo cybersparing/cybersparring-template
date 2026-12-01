@@ -1,19 +1,12 @@
 ---
-schema: cybersparring/v0.1
+schema: cybersparring/v0.2
 type: environment
 team: blue
-id: ENV-001
 session_id: CS-XXXX
-target_id: SRV-001
-status: draft
+artifact_paths: []
 ---
-# ENV-001
-
-## System, services and objective
-[description]
-
-## Initial state and attack surface
-[description]
-
-## Constraints and assumptions
-[description]
+# Environment and baseline
+- System, application, versions and components: [TODO]
+- Installation: exact commands/settings: [TODO]
+- Baseline and functional verification: [TODO]
+- Attack surface, limitations, snapshot: [TODO]

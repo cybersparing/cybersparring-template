@@ -1,30 +1,18 @@
 ---
-schema: cybersparring/v0.1
+schema: cybersparring/v0.2
 type: joint_review
 team: joint
-id: REVIEW-001
 session_id: CS-XXXX
-phase: review
-related_hardening_ids: [HARD-001]
-related_test_ids: [TEST-001]
-related_finding_ids: [FIND-001]
+artifact_paths: []
 ---
-# REVIEW-001
-
-## Unexpected findings
-[description]
-
-## Effective controls
-[description]
-
-## Missed issues
-[description]
-
-## Intent versus reality
-[description]
-
-## Joint decisions
-[description]
-
-## Remediation and retests
-[description]
+# JOINT report
+## Executive summary and scope
+[TODO]
+## HANDOVER and methodology
+[TODO]
+## BLUE actions versus RED results
+[TODO]
+## Detected, missed, unexpected findings and false hypotheses
+[TODO]
+## Risk, recommendations, decisions and limits
+[TODO]

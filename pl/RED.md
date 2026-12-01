@@ -1,5 +1,4 @@
-# RED — Testuj
+# RED — planuj i testuj
+Przyjmij działający cel. Przygotuj test-plan przed testami, zapisuj wykonanie w pentest-log. Uzupełnij findings i summary.
 
-RED jest partnerem BLUE. Weryfikuj bezpieczeństwo wyłącznie w uzgodnionym zakresie. Dokumentuj hipotezy, metody, wyniki, dowody, ograniczenia i rekomendacje. Nie udostępniaj sekretów.
-
-[Instrukcja uczestnika](STUDENT-GUIDE.md) · [Scenariusze](SCENARIO-CATALOG.md) · [Laboratorium](LAB-SETUP.md)
+[START-HERE](START-HERE.md) · [Student guide](STUDENT-GUIDE.md) · [HANDOVER](HANDOVER.md)

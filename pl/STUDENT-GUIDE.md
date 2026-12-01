@@ -1,89 +1,38 @@
 # CyberSparring — instrukcja uczestnika
 
-CyberSparring to praktyczna metodyka rozwijania kompetencji cyberbezpieczeństwa przez współpracę dwóch uzupełniających się perspektyw BLUE (ochrona), RED (weryfikacja bezpieczeństwa) i JOINT (wspólna analiza). Role RED i BLUE nie są związane z płcią, tożsamością ani podziałem na dobrych i złych hakerów. Uczestnicy są partnerami. Celem jest poprawa bezpieczeństwa i zdobywanie doświadczenia, nie wyłonienie zwycięzcy.
+BLUE i RED są aktywnymi, równorzędnymi partnerami. Celem jest poprawa bezpieczeństwa i nauka, nie wygrana.
 
-## 1. Przebieg sparingu
+## 1. Przebieg
+BLUE → HANDOVER → RED → JOINT → raport. HANDOVER jest obowiązkowy zawsze. Jeśli punkt wejścia nie działa, runda ma status BLOCKED; RED nie wdraża ani nie naprawia celu BLUE. Przed RED zamroź prywatne zapisy BLUE i konfigurację. RED przygotowuje plan przed testami i zapisuje rzeczywisty przebieg oddzielnie. JOINT ujawnia oba zestawy informacji, porównuje wyniki, uzgadnia naprawy i retesty.
 
-```mermaid
-flowchart TD
- A[Utwórz prywatne repozytorium] --> B[Wybierz nazwę i zainicjalizuj zespół]
- B --> C[Przeczytaj scenariusz i przygotuj laboratorium]
- C --> D[BLUE: przygotowanie i utwardzanie]
- D --> E[Udostępnienie celu w uzgodnionym zakresie]
- E --> F[RED: niezależna weryfikacja]
- F --> G[JOINT: porównanie wyników i rekomendacje]
- G --> H[Walidacja i eksport dokumentacji]
- H --> I[Przekazanie pracy]
-```
-
-Kolejność może zostać zmodyfikowana przez scenariusz. Dokumentacja BLUE i RED pozostaje rozdzielona do etapu JOINT, z wyjątkiem uzgodnionych informacji niezbędnych do przeprowadzenia testów.
-
-## 2. Rozpoczęcie pracy
-
-1. Utwórz zespół zgodnie ze scenariuszem i wybierz jego nazwę.
-2. Utwórz prywatne repozytorium z właściwego szablonu GitHub (`Use this template`). Nie twórz publicznego forka.
-3. Sklonuj repozytorium. Uruchom skrypt inicjalizacyjny zgodnie z README szablonu, podając nazwę zespołu, przydzieloną rolę, wspólny identyfikator sesji i identyfikator scenariusza. Skład sekcji wpisz dopiero w lokalnym pliku `sklad-sekcji.yaml` zgodnie z [instrukcją oddawania](README.md#wspólny-przegląd-i-oddanie). Identyfikator zespołu powinien zostać wygenerowany automatycznie. Możesz też uzupełnić dane ręcznie zgodnie z README.
-4. Zapoznaj się ze scenariuszem, zakresem upoważnienia i [instrukcją laboratorium](LAB-SETUP.md).
-5. Przygotuj środowisko i dokumentację.
-
-Nie wymyślaj samodzielnie identyfikatora wydarzenia, sekcji ani sparingu. Są to metadane organizacyjne, nie zadanie dydaktyczne.
-
-## 3. Dokumentacja
-
-| Katalog | Przeznaczenie |
+## 2. Struktura i dostęp
+| Plik | Co i kiedy |
 |---|---|
-| `common/` | Informacje organizacyjne, uzgodniony zakres, dane dostępowe do laboratorium bez sekretów |
-| `blue/` | Analiza, decyzje i wyniki BLUE |
-| `red/` | Hipotezy, testy i wyniki RED |
-| `joint/` | Wspólne ustalenia i rekomendacje |
+| `common/rules.md` | Wspólne granice autoryzacji, terminy i komunikacja, przed pracą. |
+| `common/handover.md` | BLUE wpisuje działający punkt wejścia, RED potwierdza odbiór. |
+| `blue/environment.md` | Prywatny opis stanu początkowego i środowiska. |
+| `blue/hardening-log.md` | Chronologiczne działania HARD-NNN, dokładne polecenia, ustawienia, weryfikacja. |
+| `blue/known-vulnerabilities.md` | Znane/pozostawione słabości KNOWN-NNN, prywatnie przed RED. |
+| `blue/summary.md` | Podsumowanie BLUE przed ujawnieniem. |
+| `red/test-plan.md` | TEST-NNN: plan przed testami, kryteria i ograniczenia. |
+| `red/pentest-log.md` | STEP-NNN: faktyczne czynności, wyniki, odstępstwa od planu. |
+| `red/findings.md` | FIND-NNN: ustalenia, wpływ, dowody, rekomendacje. |
+| `red/summary.md` | Podsumowanie RED przed JOINT. |
+| `joint/joint-review.md` | Wspólne podsumowanie i konfrontacja wyników. |
+| `joint/remediation-log.md` | REMED-NNN: naprawy i retesty. |
+| `joint/lessons-learned.md` | Wnioski i ograniczenia. |
+| `*/artifacts/` | Opcjonalne załączniki: zrzuty, większe raporty i pliki potrzebne jako dowody. |
 
-Dokumentację prowadź w Markdown, np. w Obsidianie lub VS Code. Zachowaj strukturę właściwego szablonu. Repozytoria BLUE i RED muszą mieć osobną kontrolę dostępu; sam podział katalogów nie zapewnia poufności. Organizator określa sposób połączenia dokumentacji na etapie JOINT.
+Common jest wspólny od początku: tylko organizacja i informacje niezbędne do połączenia. Nie ujawniaj architektury, zabezpieczeń ani celowych słabości, jeśli nie wymaga tego scenariusz. BLUE i RED mają odrębne prywatne kopie; katalogi w tym samym repozytorium nie zapewniają poufności. JOINT otrzymuje oba zbiory dopiero po testach.
 
-## 4. BLUE — przygotowanie i ochrona
+## 3. Odtwarzalność
+W jednym pliku na rodzaj pracy dodawaj kolejne nagłówki `## HARD-001 — ...`, `## STEP-001 — ...` itd. Nie twórz pliku na każdy krok. Zachowuj numery i chronologię. Dla każdej czynności: cel, stan przed, dokładne polecenie i parametry lub ścieżka GUI (menu, opcje, wartości), zmieniony plik/parametr przed i po, sposób sprawdzenia, oczekiwany i rzeczywisty wynik, interpretacja, ograniczenia i następna decyzja. Nie zapisuj sekretów. Gdy nic nie wykryto, podaj uzasadnienie i ustaw `no_records: true` wyłącznie w dozwolonych plikach. Referencje zapisuj w osobnym wierszu np. `Refs: HARD-001, TEST-001`. Nie zmieniaj nazw pól YAML. Krótki wynik wklej do Markdown. Dłuższy wynik, zrzut lub konfigurację umieść w artifacts/ i dodaj względny link lub ścieżkę w artifact_paths. Nie duplikuj dowodów. Nie wymaga się żadnych załączników, jeśli zapis w dokumencie wystarcza.
 
-- Opisz system, jego przeznaczenie, komponenty i powierzchnię ataku.
-- Przeanalizuj wymagania scenariusza oraz istniejące zabezpieczenia.
-- Wprowadź uzasadnione zmiany i sprawdź ich skuteczność, zachowując wymagane funkcje systemu.
-- Udokumentuj stan początkowy, decyzje, zmiany, dowody i ograniczenia.
-- Jeśli scenariusz pozwala na świadome pozostawienie słabości, opisz ją, skutki i możliwe zabezpieczenie w poufnej dokumentacji BLUE. Nie wprowadzaj celowo podatności bez zgody organizatora.
+## 4. Tryby
+guided — określone metody; structured — konkretne zadania; semi-structured — obszar i cele, samodzielny dobór metod; freestyle — samodzielne rozpoznanie w autoryzowanym laboratorium. Scenariusz semi-structured może przewidywać freestyle RED. Ogólne Rules of Engagement obowiązują zawsze.
 
-## 5. RED — niezależna weryfikacja
+## 5. Bezpieczeństwo
+Tylko autoryzowane izolowane środowisko, syntetyczne dane. Nie testuj hosta, uczelni, publicznych usług ani innych zespołów. Bez działań destrukcyjnych i zakłóceń bez zgody. Nie publikuj podatnych systemów. Zapisuj również wyniki negatywne, nie utożsamiaj braku ustaleń z brakiem podatności. AI i narzędzia są dozwolone, ale musisz rozumieć wyniki. Pytania o autoryzację wyjaśnij przed testem.
 
-- Zapoznaj się z zakresem testów i udostępnionym systemem.
-- Zaplanuj i przeprowadź dozwolone testy, dokumentując metodę, zakres i wyniki.
-- Rozróżniaj hipotezy, potencjalne słabości i potwierdzone ustalenia.
-- Oceń konsekwencje i zaproponuj zabezpieczenia.
-
-Brak wykrytych podatności jest dopuszczalnym wynikiem, jeśli zakres i ograniczenia weryfikacji zostały udokumentowane.
-
-## 6. JOINT — podsumowanie
-
-Porównaj wyniki BLUE i RED, omów rozbieżności, oceń skuteczność zabezpieczeń, ustal rekomendacje i wnioski (lessons learned). Nie jest to rywalizacja punktowa. Nie ukrywaj błędów ani nie przypisuj winy uczestnikom.
-
-## 7. Zasady dokumentowania
-
-Dla każdego istotnego wymagania podaj: przedmiot analizy, metodę, wynik, dowód, wniosek i ewentualne ograniczenia. Jeżeli wymaganie nie dotyczy systemu, oznacz je jako N/A i uzasadnij. Jeżeli nie udało się go zweryfikować, oznacz jako nieweryfikowane. Nie utożsamiaj braku dowodów podatności z dowodem jej braku.
-
-## 8. Samodzielność i konsultacje
-
-Dobór narzędzi, metod i rozwiązań jest częścią zadania. Możesz korzystać z dokumentacji, materiałów edukacyjnych i AI, ale odpowiadasz za poprawność i rozumienie wyników. Nie musisz uzyskiwać akceptacji każdej decyzji technicznej mieszczącej się w zakresie upoważnienia.
-
-Przed zgłoszeniem pytania przeczytaj scenariusz i instrukcje. Podaj konkretny problem, podjęte próby i kwestię wymagającą wyjaśnienia. Pytania dotyczące dopuszczalności testów wyjaśnij przed ich wykonaniem.
-
-## 9. Bezpieczeństwo i Disclosure
-
-Testuj wyłącznie wyraźnie upoważnione cele w uzgodnionym zakresie. Nie testuj hosta, infrastruktury uczelni, innych zespołów ani usług publicznych bez osobnego upoważnienia. Nie wykonuj testów destrukcyjnych ani zakłócających dostępność bez wyraźnej zgody. Używaj danych syntetycznych. Nie publikuj podatnych maszyn, sekretów ani wyników bez zgody. Zgłaszaj ustalenia w uzgodnionym kanale zgodnie z Responsible Disclosure.
-
-## 10. Zakończenie
-
-Uzupełnij wymagane pliki, uruchom dostępny walidator, popraw błędy i przygotuj pakiet zgodnie z instrukcją konkretnej wersji szablonu. Przekaż pracę w sposób i terminie określonym przez organizatora. Nie przesyłaj dokumentacji do źródłowego repozytorium szablonu przez Pull Request.
-
----
-*CyberSparring — Learn. Challenge. Defend. Improve.*
-
-## Obowiązkowy HANDOVER
-
-**Obowiązkowa bramka we wszystkich scenariuszach i trybach.** RED nie rozpoczyna testów, dopóki BLUE nie przekaże działającego celu, a RED nie potwierdzi łączności. Jeśli celu nie przekazano lub jest niedostępny, oznacz rundę jako BLOCKED, powiadom BLUE i organizatora, a pracę wznów dopiero po skutecznym odbiorze. RED nie odpowiada za wdrożenie ani naprawę celu BLUE.
-
-
-[FAQ](FAQ.md)
+## 6. Praktyka
+[START-HERE — polecenia i etapy](START-HERE.md) · [Laboratorium](LAB-SETUP.md) · [HANDOVER](HANDOVER.md) · [FAQ](FAQ.md) · [SQLite — samouczek](examples/sqlite-security/WALKTHROUGH.md).

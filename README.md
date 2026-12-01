@@ -2,25 +2,28 @@
 
 **[Polski](pl/README.md) | [English](en/README.md)**
 
-CyberSparring to praktyczne ćwiczenia cyberbezpieczeństwa: BLUE zabezpiecza, HANDOVER potwierdza dostępność, RED testuje, JOINT analizuje wyniki.
+Praktyczne ćwiczenia cyberbezpieczeństwa / Practical cybersecurity exercises.
 
-CyberSparring is a practical cybersecurity exercise: BLUE defends, HANDOVER confirms availability, RED tests, JOINT reviews results.
+**BLUE → HANDOVER → RED → JOINT**
 
-[Strona projektu / Project website](https://cybersparring.eu/)
+HANDOVER jest obowiązkowy niezależnie od trybu. / HANDOVER is mandatory in every mode.
 
-## Przygotowanie kopii / Prepare a workspace
+[CyberSparring website](https://cybersparring.eu/)
+
+## Szybki start / Quick start
+
+Create a private copy using **Use this template**, clone it or download the ZIP, then from its root:
 
 ```bash
-python scripts/prepare_workspace.py --lang en --output ../my-sparring
+python -m pip install -r requirements.txt
+python scripts/prepare_workspace.py --lang pl --output blue-work
 ```
 
-Użyj --lang pl dla polskiej wersji. / Use --lang en for English. Open the new directory in your editor or Obsidian. Each role needs a private copy. Existing root paths remain for compatibility.
+Wybierz `--lang en` dla wersji angielskiej. / Choose `--lang en` for English. Open the generated workspace and follow its START-HERE.md. For RED choose a separate private copy. Do not edit the source template. Scripts are shared; each generated workspace contains a standalone copy.
 
-## HANDOVER — obowiązkowy / mandatory
+## Samouczek / Worked example
 
-**Obowiązkowa bramka we wszystkich scenariuszach i trybach.** RED nie rozpoczyna testów, dopóki BLUE nie przekaże działającego celu, a RED nie potwierdzi łączności. Jeśli celu nie przekazano lub jest niedostępny, oznacz rundę jako BLOCKED, powiadom BLUE i organizatora, a pracę wznów dopiero po skutecznym odbiorze. RED nie odpowiada za wdrożenie ani naprawę celu BLUE.
+[PL — SQLite](pl/examples/sqlite-security/README.md) | [EN — SQLite](en/examples/sqlite-security/README.md)
 
-**Mandatory in every scenario and mode.** No RED testing before successful technical acceptance; missing or unreachable targets block the round.
-
-## Worked example / Samouczek
-[Polski](pl/examples/sqlite-security/README.md) | [English](en/examples/sqlite-security/README.md) | [Shared lab code](examples/sqlite-security/lab)
+## Migracja / Migration
+The v0.2 working format uses consolidated logs and optional artifacts. Existing v0.1 sessions should keep their original template and scripts; do not mix the formats. Old links to general instructions redirect to language versions.

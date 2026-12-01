@@ -1,24 +1,17 @@
 ---
-schema: cybersparring/v0.1
+schema: cybersparring/v0.2
 type: handover
-team: info
-id: HANDOVER-001
+team: common
 session_id: CS-XXXX
+artifact_paths: []
 entry_point: null
 blue_readiness: pending
 red_acceptance: pending
 ---
-# HANDOVER
+# HANDOVER — odbiór techniczny
+- ID celu: [TODO]
+- Informacje niezbędne do połączenia: [TODO]
+- BLUE — dokładny sposób weryfikacji, czas i rzeczywisty wynik: [TODO]
+- RED — niezależne sprawdzenie, czas i rzeczywisty wynik: pending (uzupełnij po odbiorze)
 
-| Field | Value |
-|---|---|
-| Target ID | SRV-001 |
-| Entry point (IP/URL) | See YAML / patrz YAML |
-| Connectivity | |
-| BLUE readiness | See YAML / patrz YAML |
-| RED acceptance | See YAML / patrz YAML |
-| Verification time/result | |
-
-Bez sekretów i prywatnych informacji BLUE.
-
-W YAML wpisz rzeczywisty `entry_point`, ustaw `blue_readiness: ready` dopiero po weryfikacji BLUE, a `red_acceptance: accepted` dopiero po niezależnym odbiorze RED. W przeciwnym razie użyj `pending` lub `blocked`.
+Uzupełnij entry_point w YAML, blue_readiness: ready po weryfikacji BLUE, red_acceptance: accepted tylko po niezależnej weryfikacji RED; inaczej pending/blocked. Nie ujawniaj prywatnych danych BLUE.

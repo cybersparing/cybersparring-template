@@ -1,2 +1,4 @@
-# RED — Test
-Confirm [HANDOVER](HANDOVER.md) before testing. Independently verify the authorized target according to the scenario. Document hypotheses, methods, evidence, results and recommendations.
+# RED — plan and test
+Accept a working target. Create test-plan before testing, record actual actions in pentest-log. Complete findings and summary.
+
+[START-HERE](START-HERE.md) · [Student guide](STUDENT-GUIDE.md) · [HANDOVER](HANDOVER.md)

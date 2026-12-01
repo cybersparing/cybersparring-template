@@ -1,5 +1,4 @@
-# JOINT — Wspólnie
+# JOINT — porównaj i napraw
+Połącz dokumentację obu ról, uzupełnij joint-review, remediation-log i lessons-learned. Wygeneruj raport zgodnie z START-HERE.
 
-Porównajcie niezależne wyniki, przedyskutujcie rozbieżności, rekomendacje i lessons learned. Celem jest wzajemna nauka, a nie pokonanie partnera. Uzupełnijcie dokumentację JOINT zgodnie z szablonem.
-
-[Instrukcja uczestnika](STUDENT-GUIDE.md) · [Scenariusze](SCENARIO-CATALOG.md)
+[START-HERE](START-HERE.md) · [Student guide](STUDENT-GUIDE.md) · [HANDOVER](HANDOVER.md)

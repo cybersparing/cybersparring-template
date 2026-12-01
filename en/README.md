@@ -1,13 +1,5 @@
-# CyberSparring — exercise template
-[Start here](START-HERE.md) · [Student guide](STUDENT-GUIDE.md) · [Lab setup](LAB-SETUP.md) · [HANDOVER](HANDOVER.md) · [Scenarios](SCENARIO-CATALOG.md)
+# CyberSparring — template v0.2
 
-Create separate private copies for BLUE and RED using the workspace preparation command in the repository README. Use any Markdown editor or Obsidian. Keep role records private until JOINT.
+[START-HERE](START-HERE.md) · [Student guide](STUDENT-GUIDE.md) · [HANDOVER](HANDOVER.md) · [Scenarios](SCENARIO-CATALOG.md) · [FAQ](FAQ.md) · [SQLite walkthrough](examples/sqlite-security/README.md)
 
-## Submission
-Combine BLUE and RED records into a joint copy. Complete joint review and lessons learned; set both role IDs in session.yaml. Copy sklad-sekcji.example.yaml to sklad-sekcji.yaml and enter role rosters. Install requirements and run `python scripts/validate.py --submit`. Review the generated PDF and ZIP before submission. The roster remains local except for the PDF.
-
-
-[SQLite Security worked example](examples/sqlite-security/README.md)
-
-
-[FAQ](FAQ.md)
+Use a private language workspace created with prepare_workspace.py. Open the workspace as an Obsidian vault if desired; no plugins required. Do not use the old v0.1 ZIP with v0.2 sessions. BLUE and RED work separately. After JOINT export PDF and ZIP as described in START-HERE.
