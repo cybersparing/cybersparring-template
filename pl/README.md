@@ -24,3 +24,20 @@ Skrypty uruchamiaj przez `python` (w razie potrzeby `py -3` w Windows). Pełne p
 | `validate.py --submit` | Walidacja i eksport raportu PDF oraz ZIP dokumentacji. | Kopia JOINT, przed oddaniem. |
 | `validate.py --pack` | Walidacja i eksport wyłącznie ZIP. | Kopia JOINT, gdy potrzebne jest tylko archiwum. |
 | `build_example.py` | Przygotowanie pustych kopii szkoleniowych SQLite lub gotowego wzorca; nie służy do zwykłego sparingu. | Katalog główny templatki, podczas samouczka. |
+
+## Pomóż nam rozwijać CyberSparring
+
+CyberSparring to rozwijający się projekt edukacyjny. Twoje uwagi i pomysły są mile widziane!
+
+W sekcji [GitHub Issues](https://github.com/cybersparing/cybersparring-template/issues) możesz:
+
+- zgłaszać błędy i problemy z szablonem,
+- wskazywać niejasne instrukcje lub brakujące informacje,
+- proponować usprawnienia,
+- proponować nowe scenariusze i funkcjonalności.
+
+Przed dodaniem zgłoszenia sprawdź, czy podobne już istnieje.
+
+**Nie publikuj haseł, prywatnej dokumentacji zespołów, wyników testów bezpieczeństwa ani informacji poufnych.**
+
+Każdy wkład ma znaczenie — nie musisz być specjalistą w dziedzinie cyberbezpieczeństwa, aby zaproponować usprawnienie.

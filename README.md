@@ -27,3 +27,11 @@ Wybierz `--lang en` dla wersji angielskiej. / Choose `--lang en` for English. Op
 
 ## Migracja / Migration
 The v0.2 working format uses consolidated logs and optional artifacts. Existing v0.1 sessions should keep their original template and scripts; do not mix the formats. Old links to general instructions redirect to language versions.
+
+## Uwagi i pomysły / Feedback and ideas
+
+Pomóż nam rozwijać CyberSparring! / Help us improve CyberSparring!
+
+[GitHub Issues](https://github.com/cybersparing/cybersparring-template/issues) · [Zasady zgłaszania (PL)](pl/README.md#pomóż-nam-rozwijać-cybersparring) · [Contribution guidelines (EN)](en/README.md#help-us-improve-cybersparring)
+
+Nie publikuj danych poufnych ani wyników testów. / Do not publish confidential information or security test results.

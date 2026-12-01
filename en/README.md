@@ -24,3 +24,20 @@ Run the scripts with `python` (or `py -3` on Windows if necessary). The paths an
 | `validate.py --submit` | Validate and export the PDF report and documentation ZIP. | JOINT workspace, before submission. |
 | `validate.py --pack` | Validate and export ZIP only. | JOINT workspace, when only the archive is needed. |
 | `build_example.py` | Prepare blank SQLite tutorial workspaces or a completed reference; not for regular sparrings. | Template root, during the tutorial. |
+
+## Help us improve CyberSparring
+
+CyberSparring is an evolving educational project. Your feedback and ideas are welcome!
+
+You can use [GitHub Issues](https://github.com/cybersparing/cybersparring-template/issues) to:
+
+- report bugs or problems with the template,
+- point out unclear instructions or missing information,
+- suggest improvements,
+- propose new scenarios and features.
+
+Before submitting an issue, check whether a similar one already exists.
+
+**Do not publish passwords, private team documentation, security test results or confidential information.**
+
+Every contribution matters — you do not need to be an experienced cybersecurity specialist to suggest an improvement.
