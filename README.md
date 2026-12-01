@@ -35,3 +35,11 @@ Pomóż nam rozwijać CyberSparring! / Help us improve CyberSparring!
 [GitHub Issues](https://github.com/cybersparing/cybersparring-template/issues) · [Zasady zgłaszania (PL)](pl/README.md#pomóż-nam-rozwijać-cybersparring) · [Contribution guidelines (EN)](en/README.md#help-us-improve-cybersparring)
 
 Nie publikuj danych poufnych ani wyników testów. / Do not publish confidential information or security test results.
+
+## Współtworzenie projektu / Contributing
+
+Nie musisz ograniczać się do zgłaszania błędów. Możesz samodzielnie poprawić instrukcję, przykład lub inny element projektu i przesłać propozycję zmiany jako **Pull Request (PR)**. Nawet drobna poprawka jest wartościowa.
+
+You can do more than report bugs. Fix an instruction, example or another part of the project and submit your proposed change as a **Pull Request (PR)**. Even a small correction is valuable.
+
+[Jak zgłosić zmianę (PL)](CONTRIBUTING.md#polski) · [How to contribute (EN-US)](CONTRIBUTING.md#english-us) · [Pull Requests](https://github.com/cybersparing/cybersparring-template/pulls)
