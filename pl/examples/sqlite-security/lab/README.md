@@ -1,0 +1,2 @@
+# Laboratorium lokalne
+Wszystkie pliki kodu znajdują się w tym katalogu. `init_db.py` tworzy bazę syntetyczną; `app.py` uruchamia lokalny serwer; `settings.json` to konfiguracja edytowana ręcznie; `check.py` sprawdza usługę; `test_security.py` odtwarza wszystkie trzy etapy w kopii tymczasowej. Postępuj według [WALKTHROUGH](../WALKTHROUGH.md). Python 3.10+, standardowa biblioteka. Nie zmieniaj adresu nasłuchu 127.0.0.1.

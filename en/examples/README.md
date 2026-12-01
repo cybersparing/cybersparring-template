@@ -1,5 +1,3 @@
-# Example
-Observation: TCP port 22 responds. Interpretation: SSH may be running; its vulnerability status is unknown. Do not copy example results.
-
-
+# Examples
 [SQLite Security worked example](sqlite-security/README.md)
+Examples teach the methodology and are not assessed scenarios.

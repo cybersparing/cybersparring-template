@@ -1,35 +1,36 @@
 ---
-schema: cybersparring/v0.1
+schema: cybersparring/v0.2
 type: joint_review
 team: joint
-id: REVIEW-001
 session_id: CS-99-S99
-phase: review
-related_hardening_ids: [HARD-001]
-related_test_ids: [TEST-001]
-related_finding_ids: [FIND-001]
+artifact_paths: []
 ---
 # JOINT report — SQLite Security
 
-**Nature:** reference teaching report; expected results, not an actual sparring record.
+**Report nature:** worked example, controlled reproduction of technical checks; roles and schedule illustrative, not an independent audit.
 
 ## Executive summary
-The objective was to reduce information exposure in a local SQLite-backed application while retaining functionality. Scope: demonstration application only, synthetic data. HANDOVER-001 is the technical gate.
+The objective was to reduce unnecessary information exposure in a local SQLite-backed HTTP application while preserving functionality. BLUE disabled database path exposure (HARD-001). RED confirmed retained functionality and disclosure of library version and filename (FIND-001). JOINT removed diagnostic exposure and confirmed the result by retest (REMED-001). All 15 assertions across the three controlled stages passed.
 
-## Results and reproducible evidence
+## Scope, environment and HANDOVER
+Only 127.0.0.1:8765, training app and synthetic data. Linux, Python 3.13.5, SQLite 3.46.1. Guided/white-box. HTTP 200 for /health confirmed from a separate client process; acceptance recorded in common/handover.md. No VM or external services. Checks on one computer.
 
-| Check | Baseline | BLUE | JOINT |
+## BLUE versus RED
+
+| Check | Baseline | After BLUE | After JOINT |
 |---|---|---|---|
 | /health | 200 | 200 | 200 |
-| /items (valid name) | 200, row | 200, row | 200, row |
+| /items: valid name | 200, row | 200, row | 200, row |
+| /items: apostrophe | 200, empty | 200, empty | 200, empty |
 | /metadata | 200 | 404 | 404 |
 | /diagnostics | 200 | 200 | 404 |
 
-## BLUE versus RED
-HARD-001 reduces database path disclosure; TEST-001 checks retained functionality. FIND-001 corresponds to K-01 in the private BLUE record. There is no basis to claim an SQLite engine CVE. No unexpected findings in the planned example.
+Refs: HARD-001, TEST-001, TEST-002, STEP-001, STEP-002, FIND-001, KNOWN-001, REMED-001
+
+HARD-001 was effective for the tested interface. KNOWN-001 matches FIND-001: the deliberately retained disclosure was detected. No unexpected issue in this limited set. The hypothesis of functionality loss was not supported. Full attack-surface coverage was not assessed.
 
 ## Risk and recommendations
-Low information disclosure risk in the isolated lab. Remove unnecessary endpoint (REMED-001), retain query parameterization, and in a real deployment assess file permissions, backups, updates and access model.
+FIND-001: low impact in the isolated lab, confirmed disclosure, no basis for CVE attribution. Disabling the endpoint is proportionate. In real deployment separately assess database/directory permissions, backups, library updates, access model, logging and input validation. Parameterization and read-only were baseline properties, not effects of HARD-001.
 
-## Retest and limitations
-Automated test_security.py reproduces the table; actual execution status must be recorded separately. Authentication, operating system, backups, all inputs and library CVEs were not assessed. No claim of comprehensive application security.
+## Decision and limitations
+Accept REMED-001 on the basis of retest. No assessment of authentication, OS, backups, unrelated services, all inputs or SQLite engine vulnerabilities. Negative test results do not prove security. Exact commands and actual outputs are in BLUE, RED and JOINT logs; short results are inline.

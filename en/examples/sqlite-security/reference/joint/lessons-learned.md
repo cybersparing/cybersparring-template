@@ -1,10 +1,9 @@
 ---
-schema: cybersparring/v0.1
+schema: cybersparring/v0.2
 type: lessons_learned
 team: joint
-id: LESSONS-001
 session_id: CS-99-S99
-phase: review
+artifact_paths: []
 ---
 # Lessons learned
-Availability precedes testing. Metadata reduction does not replace data protection. A negative test does not prove absence of other weaknesses. Expand coverage and record actual evidence in the next round. This example is not a submission.
+BLUE: record before/after and verify functionality, not just absence of a response. RED: distinguish 404 from network failure and observation from interpretation; do not assign CVEs based on version alone. JOINT: link KNOWN-001 and FIND-001 without rewriting history; document fix and retest. Next round: broaden coverage and use an independent partner. Do not duplicate short outputs in artifacts/.

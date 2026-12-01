@@ -1,9 +1,11 @@
 ---
-schema: cybersparring/v0.1
+schema: cybersparring/v0.2
 type: known_vulnerabilities
 team: blue
-id: KNOWN-001
 session_id: CS-99-S99
+artifact_paths: []
+no_records: false
 ---
 # Prywatny rejestr BLUE
-K-01: /diagnostics ujawnia wersję SQLite i nazwę bazy. Celowo pozostawione do demonstracji. Ryzyko: dodatkowe informacje o środowisku; nie dowód kompromitacji. Naprawa: usunięcie endpointu. Zamrożony profil blue.
+## KNOWN-001 — zbędne dane diagnostyczne
+Celowo pozostawione: tak. expose_diagnostics: true; /diagnostics zwraca wersję SQLite i nazwę pliku. Uzasadnienie: pokazać wykrycie i późniejszą naprawę. Niski wpływ w izolowanym labie; nie dowód CVE. Plan naprawy: expose_diagnostics: false i restart. Nie ujawniać RED przed JOINT. Konfiguracja zamrożona po HARD-001.

@@ -1,0 +1,35 @@
+name: CyberSparring template checks
+on:
+  pull_request:
+  push:
+    branches: [main, docs/bilingual-handover]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        lang: [pl, en]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python ${{ matrix.lang }}/examples/sqlite-security/lab/test_security.py
+      - run: python scripts/build_example.py --lang ${{ matrix.lang }} --output output/reference
+      - run: python output/reference/scripts/validate.py --submit
+      - run: |
+          python scripts/prepare_workspace.py --lang ${{ matrix.lang }} --output output/blue
+          python output/blue/scripts/init_team.py --session CS-01-S02 --name Demo --role blue --scenario CS-APP-WEB-VULN-HARDENING
+          if python output/blue/scripts/validate.py --phase handover; then
+            echo "ERROR: incomplete handover passed"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sqlite-reference-${{ matrix.lang }}
+          path: |
+            output/CS-99-S99.pdf
+            output/CS-99-S99.zip
+          if-no-files-found: error
