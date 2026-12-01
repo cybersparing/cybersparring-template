@@ -6,3 +6,7 @@ RED independently verifies the entry point from the actual test environment. BLU
 Internal Network and Host-only do not span physical hosts. Use an organizer-approved isolated shared lab or transfer the VM securely (e.g. OVA), import into an isolated network and verify again. VM transfer may reveal internals; respect black-box rules. Never expose vulnerable VMs publicly.
 
 Freestyle has no prescribed test list; common Rules of Engagement always apply. HANDOVER is technical acceptance, not a test plan.
+
+## Mandatory HANDOVER
+
+**Mandatory gate in every scenario and mode.** RED must not start testing before BLUE provides a working target and RED confirms connectivity. If the target is missing or unreachable, mark the round BLOCKED, notify BLUE and the organizer, and resume only after successful acceptance. RED is not responsible for deploying or repairing BLUE's target.

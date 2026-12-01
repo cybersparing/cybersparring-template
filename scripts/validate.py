@@ -96,6 +96,16 @@ def main():
         val = str(session.get(k, ""))
         if not val or "XX" in val or "YYYY" in val:
             warnings.append(f"session.yaml: nieuzupełnione pole {k}")
+    if args.submit or args.pack:
+        handover = ROOT / "common/handover.md"
+        try:
+            record, body = read_frontmatter(handover)
+            if record.get("session_id") != sid or record.get("type") != "handover":
+                errors.append("HANDOVER: invalid session or record type")
+            if record.get("blue_readiness") != "ready" or record.get("red_acceptance") != "accepted" or not str(record.get("entry_point") or "").strip():
+                errors.append("HANDOVER: working entry point and BLUE readiness / RED acceptance required before submission")
+        except Exception as exc:
+            errors.append(f"HANDOVER: {exc}")
     ids, links = {}, []
     for rel in DOCS:
         if not (ROOT / rel).exists():

@@ -80,3 +80,7 @@ Uzupełnij wymagane pliki, uruchom dostępny walidator, popraw błędy i przygot
 
 ---
 *CyberSparring — Learn. Challenge. Defend. Improve.*
+
+## Obowiązkowy HANDOVER
+
+**Obowiązkowa bramka we wszystkich scenariuszach i trybach.** RED nie rozpoczyna testów, dopóki BLUE nie przekaże działającego celu, a RED nie potwierdzi łączności. Jeśli celu nie przekazano lub jest niedostępny, oznacz rundę jako BLOCKED, powiadom BLUE i organizatora, a pracę wznów dopiero po skutecznym odbiorze. RED nie odpowiada za wdrożenie ani naprawę celu BLUE.
