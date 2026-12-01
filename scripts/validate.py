@@ -30,7 +30,7 @@ ID_PATTERN = re.compile(r"^[A-Z][A-Z0-9-]*-\d{3}$")
 REQUIRED = {"schema", "type", "team", "id", "session_id"}
 REF_FIELDS = {"test_case_id", "related_test_ids", "related_step_ids", "related_finding_ids", "related_hardening_ids"}
 PLACEHOLDERS = ("[description]", "[uzupełnij]", "[opis]", "[cel", "[co ", "[system", "[metoda", "[wynik", "[fakt", "[ścieżki", "[krótki", "[spodziewany", "[rzeczywisty")
-SKIP_PARTS = {"pl", "en", ".git", ".obsidian", ".trash", "__pycache__", "sklad-sekcji.yaml", "sklad-sekcji.example.yaml"}
+SKIP_PARTS = {"examples", "pl", "en", ".git", ".obsidian", ".trash", "__pycache__", "sklad-sekcji.yaml", "sklad-sekcji.example.yaml"}
 REFERENCE_DOCS = {
     "HANDOVER.md",
     "BLUE.md",

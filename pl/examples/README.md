@@ -7,3 +7,6 @@ observation: "Na hoście testowym port 22/tcp odpowiada"
 interpretation: "Działa usługa SSH; nie wiadomo jeszcze, czy jest podatna"
 status: completed
 ```
+
+
+[Samouczek SQLite Security](sqlite-security/README.md)

@@ -58,3 +58,6 @@ Otwórzcie [repozytorium CyberSparring](https://github.com/cybersparing/cyberspa
 - **Nie commituj** obrazów maszyn, dużych dumpów, `.env`, kluczy i logów zawierających dane wrażliwe; patrz `.gitignore`.
 - Notuj także testy bez ustaleń, błędne hipotezy i nieudane próby. Odróżniaj **obserwację** od **interpretacji**.
 - W YAML uzupełniaj pola bez zmiany ich nazw. Nagłówki Markdown możesz rozwijać. W identyfikatorach używaj `HARD-001`, `TEST-001`, `STEP-001`, `FIND-001` itd. bez powtórzeń wewnątrz sesji.
+
+
+[Samouczek SQLite Security](examples/sqlite-security/README.md)

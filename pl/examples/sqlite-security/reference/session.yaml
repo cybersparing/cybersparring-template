@@ -1,0 +1,11 @@
+schema: cybersparring/v0.1
+session_id: CS-99-S99
+team_id: TEAM-DEMO
+scenario: SQLite Security Worked Example
+red_id: TEAM-DEMO-RED
+blue_id: TEAM-DEMO-BLUE
+model: black-box
+started_at: '2026-01-01T10:00:00+01:00'
+review_at: '2026-01-01T11:00:00+01:00'
+consent_for_research: false
+notes: Synthetic tutorial metadata, not an actual event.

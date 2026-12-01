@@ -12,7 +12,7 @@ def main():
     dest = a.output.resolve()
     if dest.exists() or dest.is_relative_to(ROOT):
         p.error("Choose a new directory outside the template repository.")
-    shutil.copytree(ROOT / a.lang, dest)
+    shutil.copytree(ROOT / a.lang, dest, ignore=shutil.ignore_patterns("examples"))
     for folder in ("assets", "scripts"):
         shutil.copytree(ROOT / folder, dest / folder, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
     for name in ("session.yaml", "requirements.txt", "sklad-sekcji.example.yaml", ".gitignore"):
