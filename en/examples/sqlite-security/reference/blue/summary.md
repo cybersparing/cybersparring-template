@@ -7,4 +7,4 @@ artifact_paths: []
 ---
 # BLUE summary
 Refs: HARD-001, KNOWN-001
-HARD-001: 5/5 BLUE checks, metadata 404. Diagnostics retained. Parameterization and read-only are baseline properties, not newly applied controls. Frozen settings: expose_path false, expose_diagnostics true. Limits: no assessment of accounts, OS, file permissions, backups or engine CVEs.
+I hid the database path. The app works. I deliberately retained diagnostic information. Settings before RED: expose_path false, expose_diagnostics true.

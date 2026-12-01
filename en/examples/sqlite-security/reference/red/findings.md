@@ -7,6 +7,10 @@ artifact_paths: []
 no_records: false
 ---
 # RED findings
-## FIND-001 — accessible diagnostic information
+## FIND-001 — diagnostic information exposure
 Refs: TEST-002, STEP-002
-Confirmed fact: /diagnostics HTTP 200 with version and filename (raw output in STEP-002). Low risk in this isolated lab; high confidence in disclosure, no assessment of exploitation elsewhere. Recommendation: disable endpoint, verify 404 and retained functionality. No CVE attributed.
+**What I found:** the app exposes SQLite version and database filename.
+
+**Why it matters:** unnecessary information about the system is disclosed.
+
+**Suggested fix:** disable `/diagnostics` and check again. I did not demonstrate database access beyond the intended lookup function.

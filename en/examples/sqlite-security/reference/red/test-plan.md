@@ -5,8 +5,9 @@ team: red
 session_id: CS-99-S99
 artifact_paths: []
 ---
-# RED plan — reference before execution
-## TEST-001 — availability and functionality
-Hypothesis: hardening may affect functionality. Method: local HTTP checks in check.py, health, valid name and name with apostrophe. Criterion: 200 and correct data, no apostrophe-induced error. Does not cover all inputs.
-## TEST-002 — information exposure
-Hypothesis: unnecessary endpoints may expose metadata. Method: check.py --path for the two disclosed tutorial endpoints. Security criterion: no unnecessary data (404). Not freestyle discovery or a CVE assessment.
+# Test plan
+## TEST-001 — does the app work?
+Check availability and data lookup using `python check.py --stage blue`. Expect correct responses.
+
+## TEST-002 — does the app expose information?
+Check `/metadata` and `/diagnostics` using check.py. Unnecessary information should not be available. The tutorial provides these addresses.

@@ -7,4 +7,4 @@ artifact_paths: []
 ---
 # Podsumowanie RED
 Refs: TEST-001, TEST-002, FIND-001
-Dwa przypadki testowe, dwa kroki, jedno potwierdzone ustalenie. Funkcjonalność zachowana; metadata 404, diagnostics 200. Negatywny wynik metadata nie dowodzi braku innych słabości. Samouczek ograniczony do jawnych endpointów. Brak niezależnej osoby RED w reprodukcji autora.
+Aplikacja działa. Ścieżka bazy jest ukryta. Wykryłem dostępne dane diagnostyczne. Sprawdziłem tylko funkcje wskazane w samouczku.

@@ -8,12 +8,15 @@ entry_point: 'http://127.0.0.1:8765/health'
 blue_readiness: ready
 red_acceptance: accepted
 ---
-# HANDOVER — odbiór techniczny
-Cel: LAB-SQLITE-001. Adres: http://127.0.0.1:8765/health. BLUE uruchomił aplikację po zmianie ustawień i w drugim procesie wykonał:
+# HANDOVER
+Cel: LAB-SQLITE-001. Adres: http://127.0.0.1:8765/health.
+
+BLUE i RED sprawdzili aplikację z osobnych procesów klienta:
 ```bash
 python check.py --path /health
 ```
+
 ```text
 HTTP 200 {"status": "ready"}
 ```
-W kontrolowanym odtworzeniu RED sprawdzono ten sam adres z osobnego procesu klienta: HTTP 200, status ready. Przyjęty. W tym przykładzie nie było niezależnej osoby RED ani fizycznej VM; status pokazuje sposób udokumentowania pomyślnego odbioru. Harmonogram jest przykładowy.
+BLUE gotowy, RED przyjął cel. Obie role odtworzono na jednym komputerze; nie były to dwie niezależne osoby.

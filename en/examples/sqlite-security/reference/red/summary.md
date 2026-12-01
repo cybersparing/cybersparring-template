@@ -7,4 +7,4 @@ artifact_paths: []
 ---
 # RED summary
 Refs: TEST-001, TEST-002, FIND-001
-Two test cases, two steps, one confirmed finding. Functionality preserved; metadata 404, diagnostics 200. Negative metadata result does not prove absence of other weaknesses. Tutorial limited to disclosed endpoints. No independent RED person in the author's reproduction.
+The app works. The database path is hidden. I found exposed diagnostic information. I checked only the functions specified in the tutorial.

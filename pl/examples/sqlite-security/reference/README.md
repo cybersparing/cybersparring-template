@@ -1,2 +1,5 @@
-# Dokumentacja referencyjna
-Gotowy wzorzec po JOINT. Wyniki poleceń pochodzą z kontrolowanego odtworzenia przez autora; identyfikatory, role i terminy są demonstracyjne. Nie przepisuj wyników do własnej dokumentacji bez sprawdzenia. Krótkie dowody są zapisane bezpośrednio w plikach Markdown. Brak dodatkowych artifacts/ jest celowy.
+# Wypełniony przykład 101
+
+Czytaj w kolejności: [COMMON](common/rules.md), [BLUE](blue/environment.md), [HANDOVER](common/handover.md), [RED](red/test-plan.md), [JOINT](joint/joint-review.md).
+
+To krótkie zapisy wystarczające do zrozumienia procedury. Wyniki sprawdzono lokalnie; role i terminy są przykładowe. Nie kopiuj ich bez własnego sprawdzenia. Krótkie wyniki zapisano bez załączników.

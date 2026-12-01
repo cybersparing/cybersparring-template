@@ -1,10 +1,10 @@
-# SQLite Security — przykładoinstrukcja CyberSparring
+# SQLite — przykład CyberSparring 101
 
-To samouczek metodyki, nie scenariusz do zaliczenia. Przejdź wszystkie etapy, edytuj prawdziwe ustawienia, dokumentuj wyniki, a następnie porównaj swoje zapisy z gotowym wzorcem.
+Naucz się, jak przygotować aplikację, zabezpieczyć ją, sprawdzić w roli RED i wspólnie omówić wyniki. To samouczek, nie zadanie do zaliczenia.
 
-- [Instrukcja krok po kroku](WALKTHROUGH.md)
-- [Kod lokalnego laboratorium](lab/)
-- [Wzorcowa dokumentacja](reference/)
-- [Wzorcowy raport JOINT](reference/joint/joint-review.md)
+- [Zacznij tutaj — instrukcja krok po kroku](WALKTHROUGH.md)
+- [Pliki aplikacji](lab/)
+- [Wypełniona dokumentacja](reference/README.md)
+- [Przykładowy raport JOINT](reference/joint/joint-review.md)
 
-Wersja polska zawiera cały kod; nie trzeba szukać go w innym katalogu. Raport referencyjny zawiera wyniki rzeczywiście odtworzonych sprawdzeń aplikacji w kontrolowanym środowisku autora (Linux, Python 3.13.5, SQLite 3.46.1). Role, identyfikatory i harmonogram są demonstracyjne. Nie jest to zapis niezależnego audytu ani pełnego hardeningu silnika SQLite.
+Na poziomie 101 liczy się przejście całej procedury i zrozumienie wyników, nie rozbudowany raport. Wyniki sprawdzono na lokalnej aplikacji; role i terminy są przykładowe.

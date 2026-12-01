@@ -6,19 +6,19 @@ session_id: CS-99-S99
 artifact_paths: []
 no_records: false
 ---
-# Naprawa i retest
-## REMED-001 — wyłączenie diagnostics
+# Naprawa i ponowny test
+## REMED-001 — ukrycie danych diagnostycznych
 Refs: FIND-001, KNOWN-001
-JOINT: BLUE zatrzymuje serwer, w settings.json zmienia expose_diagnostics z true na false, zapisuje i uruchamia:
+BLUE zatrzymał aplikację (Ctrl+C), zmienił expose_diagnostics z true na false w settings.json, zapisał i uruchomił:
 ```bash
 python app.py
 ```
-RED wykonuje retest w osobnym procesie:
+RED sprawdził ponownie. Oczekiwano 5/5 i HTTP 404.
 ```bash
 python check.py --stage joint
 python check.py --path /diagnostics
 ```
-Oczekiwano 5/5 i 404. Uzyskano:
+
 ```text
 health: HTTP 200 -> PASS
 items: valid name: HTTP 200 -> PASS
@@ -28,4 +28,4 @@ diagnostics: HTTP 404 -> PASS
 5/5 checks passed
 HTTP 404 {"error": "not found"}
 ```
-Naprawa skuteczna w badanym zakresie. Nie dowodzi bezpieczeństwa innych endpointów ani silnika.
+**Wniosek:** dane diagnostyczne ukryte, aplikacja działa.
