@@ -1,193 +1,172 @@
-#!/usr/bin/env python3
-"""CyberSparring v0.1 — local validation (and optional packaging)."""
+"""Validate CyberSparring records and optionally export the JOINT report."""
 import argparse
 import re
 import sys
 import zipfile
-from tempfile import TemporaryDirectory
 from pathlib import Path
-try:
-    import yaml
-except ImportError:
-    print("Brak PyYAML. Uruchom: python -m pip install -r requirements.txt")
-    sys.exit(2)
+from tempfile import TemporaryDirectory
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+CS_ID_PATTERN = re.compile(r'CS-(0[1-9]|[1-9][0-9])-S(0[1-9]|[1-9][0-9])')
+SCHEMA = 'cybersparring/v0.2'
 DOCS = {
-    "blue/environment.md": ("environment", "blue"),
-    "blue/hardening/HARD-001.md": ("hardening", "blue"),
-    "red/test-cases/TEST-001.md": ("test_case", "red"),
-    "red/pentest-log/STEP-001.md": ("test_step", "red"),
-    "red/findings/FIND-001.md": ("finding", "red"),
-    "joint/hardening-observations-blue.md": ("reflection", "blue"),
-    "joint/pentest-preparation-notes-red.md": ("reflection", "red"),
-    "joint/joint-review.md": ("joint_review", "joint"),
-    "joint/lessons-learned.md": ("lessons_learned", "joint"),
-    "joint/remediation/REMED-001.md": ("remediation", "joint"),
+ 'common/rules.md': ('rules','common'),
+ 'common/handover.md': ('handover','common'),
+ 'blue/environment.md': ('environment','blue'),
+ 'blue/hardening-log.md': ('hardening_log','blue'),
+ 'blue/known-vulnerabilities.md': ('known_vulnerabilities','blue'),
+ 'blue/summary.md': ('summary','blue'),
+ 'red/test-plan.md': ('test_plan','red'),
+ 'red/pentest-log.md': ('pentest_log','red'),
+ 'red/findings.md': ('findings','red'),
+ 'red/summary.md': ('summary','red'),
+ 'joint/joint-review.md': ('joint_review','joint'),
+ 'joint/remediation-log.md': ('remediation_log','joint'),
+ 'joint/lessons-learned.md': ('lessons_learned','joint'),
 }
-VALID_TYPES = {x[0] for x in DOCS.values()} | {"rules"}
-ID_PATTERN = re.compile(r"^[A-Z][A-Z0-9-]*-\d{3}$")
-REQUIRED = {"schema", "type", "team", "id", "session_id"}
-REF_FIELDS = {"test_case_id", "related_test_ids", "related_step_ids", "related_finding_ids", "related_hardening_ids"}
-PLACEHOLDERS = ("[uzupełnij]", "[opis]", "[cel", "[co ", "[system", "[metoda", "[wynik", "[fakt", "[ścieżki", "[krótki", "[spodziewany", "[rzeczywisty")
-SKIP_PARTS = {".git", ".obsidian", ".trash", "__pycache__", "sklad-sekcji.yaml", "sklad-sekcji.example.yaml"}
-REFERENCE_DOCS = {
-    "BLUE.md",
-    "JOINT.md",
-    "LAB-SETUP.md",
-    "RED.md",
-    "RULES.md",
-    "SCENARIO-CATALOG.md",
-    "START-HERE.md",
-    "STUDENT-GUIDE.md",
-    "scenarios/CS-APP-WEB-OWASP-01.md",
-    "scenarios/CS-APP-WEB-OWASP-02.md",
-    "scenarios/CS-SRV-LINUX-GENERAL.md",
-    "scenarios/CS-SRV-WEB-GENERAL.md",
-}
-CS_ID_PATTERN = re.compile(r"CS-(0[1-9]|[1-9][0-9])-S(0[1-9]|[1-9][0-9])")
+HEADINGS = {'blue/hardening-log.md':'HARD','blue/known-vulnerabilities.md':'KNOWN','red/test-plan.md':'TEST','red/pentest-log.md':'STEP','red/findings.md':'FIND','joint/remediation-log.md':'REMED'}
+OPTIONAL_EMPTY = {'blue/known-vulnerabilities.md','red/findings.md','joint/remediation-log.md'}
+RECORD = re.compile(r'^## ((?:HARD|KNOWN|TEST|STEP|FIND|REMED)-\d{3})\b',re.M)
+REF = re.compile(r'^Refs:\s*(.*)$',re.M)
+ID = re.compile(r'\b(?:HARD|KNOWN|TEST|STEP|FIND|REMED)-\d{3}\b')
+FORBIDDEN = {'.key','.pem','.p12','.pfx','.kdbx','.ova','.ovf','.vdi','.vmdk','.qcow2','.zip','.pcap','.pcapng','.dump'}
+
+def write_yaml(path,data):
+    path.write_text(yaml.safe_dump(data,sort_keys=False,allow_unicode=True),encoding='utf-8')
 
 def read_frontmatter(path):
-    body = path.read_text(encoding="utf-8")
-    m = re.match(r"\A---\s*\n(.*?)\n---\s*\n", body, re.S)
+    text = path.read_text(encoding='utf-8')
+    m = re.match(r'\A---\s*\n(.*?)\n---\s*\n',text,re.S)
     if not m:
-        raise ValueError("brak YAML frontmatter")
+        raise ValueError('missing YAML frontmatter')
     data = yaml.safe_load(m.group(1))
-    if not isinstance(data, dict):
-        raise ValueError("frontmatter nie jest mapą YAML")
-    return data, body[m.end():]
+    if not isinstance(data,dict):
+        raise ValueError('frontmatter must be a mapping')
+    return data,text[m.end():]
 
-def pack_archive(archive):
-    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(ROOT.rglob("*")):
-            if p.is_symlink() or not p.is_file() or any(part in SKIP_PARTS for part in p.relative_to(ROOT).parts):
+def validate(root,phase):
+    errors,warnings,ids,refs = [],[],{},[]
+    try:
+        session = yaml.safe_load((root/'session.yaml').read_text(encoding='utf-8'))
+        if not isinstance(session,dict) or session.get('schema') != SCHEMA:
+            raise ValueError('invalid session schema; prepare a new workspace')
+    except Exception as exc:
+        return {},[str(exc)],[],{}
+    sid = session.get('session_id')
+    if not isinstance(sid,str) or not CS_ID_PATTERN.fullmatch(sid):
+        errors.append('session_id: use assigned CS-NN-SMM')
+    if session.get('language') not in ('pl','en'):
+        errors.append('language must be pl or en')
+    if session.get('mode') not in ('guided','structured','semi-structured','freestyle'):
+        errors.append('mode must be a supported scenario mode')
+    if not session.get('scenario'):
+        errors.append('scenario is required')
+    if phase == 'joint' and (not session.get('blue_id') or not session.get('red_id')):
+        errors.append('both team IDs required for JOINT')
+    groups = {'blue':{'blue','common'},'handover':{'common'},'red':{'red','common'},'joint':{'blue','red','common','joint'}}[phase]
+    for rel,(kind,team) in DOCS.items():
+        if team not in groups:
+            continue
+        p = root/rel
+        try:
+            d,body = read_frontmatter(p)
+        except Exception as exc:
+            errors.append(f'{rel}: {exc}')
+            continue
+        if d.get('schema')!=SCHEMA or d.get('type')!=kind or d.get('team')!=team or d.get('session_id')!=sid:
+            errors.append(f'{rel}: invalid schema, type, team or session_id')
+        if not body.strip() or '[TODO]' in body:
+            errors.append(f'{rel}: incomplete; replace [TODO] with actual content')
+        found = RECORD.findall(body)
+        if rel in HEADINGS:
+            if not found and not (rel in OPTIONAL_EMPTY and d.get('no_records') is True):
+                errors.append(f'{rel}: add at least one {HEADINGS[rel]}-NNN heading or explicitly set no_records: true where permitted')
+            if found and d.get('no_records') is True:
+                errors.append(f'{rel}: no_records conflicts with record headings')
+            for ident in found:
+                if not ident.startswith(HEADINGS[rel]+'-'):
+                    errors.append(f'{rel}: wrong record prefix {ident}')
+                if ident in ids:
+                    errors.append(f'{rel}: duplicate {ident}')
+                ids[ident]=rel
+        for line in REF.findall(body):
+            refs.extend((rel,x) for x in ID.findall(line))
+        paths = d.get('artifact_paths',[])
+        if not isinstance(paths,list):
+            errors.append(f'{rel}: artifact_paths must be a list')
+            paths=[]
+        paths = paths + re.findall(r'\]\(([^)\s]*artifacts/[^)\s]+)\)',body)
+        for link in paths:
+            if not isinstance(link,str):
+                errors.append(f'{rel}: invalid artifact link')
                 continue
-            if p.suffix.lower() in (".key", ".pem", ".p12", ".pfx", ".kdbx", ".pcap", ".pcapng", ".dump", ".zip", ".vmdk", ".vdi", ".qcow2", ".ova") or p.name.startswith(".env"):
-                continue
-            z.write(p, arcname=f"{ROOT.name}/{p.relative_to(ROOT).as_posix()}")
+            from urllib.parse import unquote
+            dest = (p.parent/unquote(link)).resolve()
+            if not dest.is_relative_to(root.resolve()) or 'artifacts' not in dest.relative_to(root.resolve()).parts or not dest.is_file():
+                errors.append(f'{rel}: missing/invalid artifact: {link}')
+            elif dest.suffix.lower() in FORBIDDEN or dest.name.startswith('.env'):
+                errors.append(f'{rel}: artifact excluded from submission: {link}')
+        if rel=='common/handover.md':
+            if not str(d.get('entry_point') or '').strip() or d.get('blue_readiness')!='ready':
+                errors.append('HANDOVER BLOCKED: BLUE must verify and record a working entry point')
+            if phase in ('handover','red','joint') and d.get('red_acceptance')!='accepted':
+                errors.append('HANDOVER BLOCKED: independent RED acceptance required')
+    if phase=='joint':
+        for rel,ident in refs:
+            if ident not in ids:
+                errors.append(f'{rel}: unresolved reference {ident}')
+    if not session.get('started_at') or not session.get('review_at'):
+        warnings.append('Complete actual dates in session.yaml when known.')
+    return session,errors,warnings,ids
 
+def pack(root,archive):
+    paths=[root/'session.yaml']
+    for folder in ('blue','red','common','joint'):
+        paths.extend((root/folder).rglob('*'))
+    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
+        for p in sorted(paths):
+            if p.is_symlink() or not p.is_file() or not p.resolve().is_relative_to(root.resolve()):
+                continue
+            if p.suffix.lower() in FORBIDDEN or p.name.startswith('.env'):
+                continue
+            z.write(p,arcname=f'{root.name}/{p.relative_to(root).as_posix()}')
 
 def main():
-    parser = argparse.ArgumentParser(description="Sprawdź sesję CyberSparring przed oddaniem")
-    output = parser.add_mutually_exclusive_group()
-    output.add_argument("--submit", action="store_true", help="Po poprawnej walidacji stwórz PDF i ZIP")
-    output.add_argument("--pack", action="store_true", help="Po poprawnej walidacji stwórz ZIP")
-    args = parser.parse_args()
-    errors, warnings = [], []
-    try:
-        session = yaml.safe_load((ROOT / "session.yaml").read_text(encoding="utf-8"))
-    except Exception as exc:
-        print(f"BŁĄD session.yaml: {exc}")
-        return 1
-    if not isinstance(session, dict):
-        errors.append("session.yaml musi być mapą YAML")
-        session = {}
-    sid = session.get("session_id")
-    if not isinstance(sid, str) or not re.fullmatch(r"CS-[A-Z0-9]+(?:-[A-Z0-9]+)*", sid) or sid == "CS-XXXX":
-        errors.append("session.yaml: wpisz CS-ID w polu session_id (np. CS-01-S02)")
-    event_section = CS_ID_PATTERN.fullmatch(sid) if isinstance(sid, str) else None
-    if args.submit and event_section is None:
-        errors.append("session.yaml: do oddania wpisz CS-ID w formacie CS-NN-SMM (np. CS-01-S02)")
-    topic = session.get("scenario")
-    if args.submit and (not isinstance(topic, str) or not topic.strip() or topic.strip().startswith("[")):
-        errors.append("session.yaml: wpisz temat ćwiczenia w polu scenario")
-    for k in ("team_id", "red_id", "blue_id", "started_at", "review_at"):
-        val = str(session.get(k, ""))
-        if not val or "XX" in val or "YYYY" in val:
-            warnings.append(f"session.yaml: nieuzupełnione pole {k}")
-    ids, links = {}, []
-    for rel in DOCS:
-        if not (ROOT / rel).exists():
-            errors.append(f"brak pliku {rel}")
-    # Also read copied/additional Markdown files (for multiple tests/findings).
-    for p in sorted(ROOT.rglob("*.md")):
-        if any(part in SKIP_PARTS for part in p.relative_to(ROOT).parts):
-            continue
-        rel = p.relative_to(ROOT).as_posix()
-        if rel == "README.md" or rel.endswith("/README.md") or rel in REFERENCE_DOCS:
-            continue
-        try:
-            data, body = read_frontmatter(p)
-        except Exception as exc:
-            errors.append(f"{rel}: {exc}")
-            continue
-        if data.get("schema") != "cybersparring/v0.1":
-            errors.append(f"{rel}: niepoprawny schema")
-        if data.get("type") not in VALID_TYPES:
-            errors.append(f"{rel}: nieznany type")
-        if data.get("type") == "rules":
-            continue
-        missing = [k for k in REQUIRED if k not in data or data[k] in (None, "")]
-        if missing:
-            errors.append(f"{rel}: brak pól {', '.join(missing)}")
-        expected_team = "blue" if rel.startswith("blue/") else "red" if rel.startswith("red/") else None
-        if expected_team and data.get("team") != expected_team:
-            errors.append(f"{rel}: team powinien wynosić {expected_team}")
-        if data.get("session_id") != sid:
-            errors.append(f"{rel}: session_id różni się od session.yaml")
-        doc_id = data.get("id")
-        if not isinstance(doc_id, str) or not ID_PATTERN.fullmatch(doc_id):
-            errors.append(f"{rel}: niepoprawny id: {doc_id}")
-        elif doc_id in ids:
-            errors.append(f"{rel}: powtórzony identyfikator {doc_id} ({ids[doc_id]})")
-        else:
-            ids[doc_id] = rel
-        for field in REF_FIELDS:
-            val = data.get(field)
-            if val is None:
-                continue
-            refs = val if isinstance(val, list) else [val]
-            if not all(isinstance(x, str) for x in refs):
-                errors.append(f"{rel}: {field} musi zawierać ID / listę ID")
-            else:
-                links.extend((rel, field, x) for x in refs)
-        for evidence in data.get("evidence_paths", []) or []:
-            if not isinstance(evidence, str):
-                errors.append(f"{rel}: evidence_paths musi zawierać ścieżki tekstowe")
-                continue
-            resolved = (p.parent / evidence).resolve()
-            if not resolved.is_relative_to(ROOT.resolve()):
-                errors.append(f"{rel}: evidence_paths wychodzi poza katalog sesji")
-            elif not resolved.is_file():
-                errors.append(f"{rel}: brak dowodu: {evidence}")
-        if any(placeholder in body.lower() for placeholder in PLACEHOLDERS):
-            warnings.append(f"{rel}: prawdopodobnie pozostały instrukcje w nawiasach []")
-        if str(data.get("status", "")) == "planned":
-            warnings.append(f"{rel}: status nadal planned")
-        if data.get("type") == "finding" and not data.get("evidence_paths"):
-            warnings.append(f"{rel}: finding bez dowodów (evidence_paths)")
-    for rel, field, ident in links:
-        if ident not in ids:
-            errors.append(f"{rel}: {field} wskazuje brakujący ID {ident}")
-    print(f"Dokumenty z ID: {len(ids)} | Błędy: {len(errors)} | Ostrzeżenia: {len(warnings)}")
-    for msg in errors:
-        print("BŁĄD:", msg)
-    for msg in warnings:
-        print("UWAGA:", msg)
-    if errors:
-        print("WALIDACJA NIEUDANA — popraw błędy przed pakowaniem.")
-        return 1
-    if args.submit:
-        from submission import render_report
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--phase',choices=('blue','handover','red','joint'),default='joint')
+    out=p.add_mutually_exclusive_group()
+    out.add_argument('--submit',action='store_true')
+    out.add_argument('--pack',action='store_true')
+    a=p.parse_args()
+    if (ROOT/'pl').is_dir() and (ROOT/'en').is_dir():
+        p.error('Run scripts/prepare_workspace.py first, then run the workspace validator.')
+    if (a.submit or a.pack) and a.phase!='joint':
+        p.error('Export is available only after JOINT.')
+    s,errors,warnings,ids=validate(ROOT,a.phase)
+    for x in errors: print('ERROR:',x)
+    for x in warnings: print('WARNING:',x)
+    print(f'Records: {len(ids)} | Errors: {len(errors)} | Warnings: {len(warnings)}')
+    if errors: return 1
+    if a.submit or a.pack:
+        sid=s['session_id']
         try:
             with TemporaryDirectory(dir=ROOT.parent) as tmp:
-                staging = Path(tmp)
-                pdf = staging / f"{sid}.pdf"
-                archive = staging / f"{sid}.zip"
-                render_report(ROOT, session, event_section, pdf, read_frontmatter)
-                pack_archive(archive)
-                pdf.replace(ROOT.parent / pdf.name)
-                archive.replace(ROOT.parent / archive.name)
+                stage=Path(tmp)
+                archive=stage/(sid+'.zip')
+                pack(ROOT,archive)
+                if a.submit:
+                    from submission import render_report
+                    pdf=stage/(sid+'.pdf')
+                    render_report(ROOT,s,CS_ID_PATTERN.fullmatch(sid),pdf,read_frontmatter)
+                    pdf.replace(ROOT.parent/pdf.name)
+                    print('PDF:',ROOT.parent/pdf.name)
+                archive.replace(ROOT.parent/archive.name)
+                print('ZIP:',ROOT.parent/archive.name)
         except Exception as exc:
-            print(f"BŁĄD przygotowania plików: {exc}")
+            print('ERROR:',exc)
             return 1
-        print("PDF:", ROOT.parent / pdf.name)
-        print("ZIP:", ROOT.parent / archive.name)
-    if args.pack:
-        archive = ROOT.parent / f"{sid}.zip"
-        pack_archive(archive)
-        print("ZIP:", archive)
-    print("Walidacja struktury OK. Ostrzeżenia sprawdź ręcznie; parser nie potwierdza poprawności merytorycznej.")
+    print('Validation OK. Structure only; review technical correctness separately.')
     return 0
-if __name__ == "__main__":
+if __name__=='__main__':
     sys.exit(main())

@@ -1,5 +1,5 @@
-# Rules of Engagement
+# CyberSparring
 
-Przed testami uzgodnijcie cele, granice środowiska, zakres autoryzacji, czas, metody zabronione i kanał zgłaszania incydentów. Testujcie wyłącznie autoryzowane systemy laboratoryjne. Bez danych produkcyjnych, sekretów i publicznego udostępniania podatnych systemów. Przerwijcie działanie przy ryzyku wyjścia poza zakres. Wyniki ujawniajcie wyłącznie zgodnie z uzgodnionymi zasadami.
+[Polski](pl/RULES.md) | [English](en/RULES.md)
 
-[Instrukcja uczestnika](STUDENT-GUIDE.md)
+[Start / README](README.md)

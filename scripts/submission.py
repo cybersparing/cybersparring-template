@@ -31,14 +31,16 @@ def render_report(root, session, event_section, output, read_frontmatter):
     blue = escape(", ".join(roster["blue"]))
     markdown = MarkdownIt("commonmark", {"html": False}).enable("table")
     joint = root / "joint"
-    reports = ("joint-review.md", "lessons-learned.md")
+    reports = ("joint-review.md", "remediation-log.md", "lessons-learned.md")
     body = "".join(
         markdown.render(read_frontmatter(joint / name)[1])
         for name in reports
     )
 
+    lang = session.get("language", "pl")
+    section_label = "Section" if lang == "en" else "Sekcja"
     document = f"""<!doctype html>
-<html lang="pl">
+<html lang="{lang}">
 <meta charset="utf-8">
 <title>{cs_id} – CyberSparring</title>
 
@@ -60,7 +62,7 @@ img {{ max-width: 100%; max-height: 200mm; }}
 th, td {{ padding: 4px 8px; border: 1px solid #a6b8b1; text-align: left; }}
 </style>
 <header>
-<p>{cs_id} · Sekcja {section}</p>
+<p>{cs_id} · {section_label} {section}</p>
 <h1>CyberSparring {event}</h1>
 <p><strong>{topic}</strong></p>
 <p><strong>RED</strong> · {red}</p>

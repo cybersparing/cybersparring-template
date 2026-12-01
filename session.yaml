@@ -1,11 +1,16 @@
-schema: cybersparring/v0.1
+schema: cybersparring/v0.2
 session_id: CS-XXXX
-team_id: TEAM-XX
-scenario: "[krótki opis ćwiczenia]"
-red_id: RED-XX
-blue_id: BLUE-XX
+session_kind: exercise
+language: pl
+role: null
+team_id: null
+scenario: null
+mode: null
+red_mode: null
 model: black-box
-started_at: "YYYY-MM-DDTHH:MM:SS+01:00"
-review_at: "YYYY-MM-DDTHH:MM:SS+01:00"
+red_id: null
+blue_id: null
+started_at: null
+review_at: null
 consent_for_research: false
-notes: "Bez nazwisk i danych wrażliwych."
+notes: ""
