@@ -50,3 +50,5 @@ python scripts/validate.py --submit
 The script validates all records, mandatory HANDOVER and links, then produces a JOINT PDF and documentation ZIP next to joint-work, e.g. CS-01-S02.pdf and CS-01-S02.zip. The PDF includes joint review, remediation/retests and lessons learned. Inspect both before submitting. --pack produces ZIP only; --phase joint checks without exporting. Validation does not establish truth of evidence.
 
 [File structure](STUDENT-GUIDE.md) · [FAQ](FAQ.md) · [SQLite example](examples/sqlite-security/WALKTHROUGH.md)
+
+[Script reference](README.md#scripts)

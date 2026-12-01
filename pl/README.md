@@ -3,3 +3,20 @@
 [START-HERE — zacznij tutaj](START-HERE.md) · [Instrukcja uczestnika](STUDENT-GUIDE.md) · [HANDOVER](HANDOVER.md) · [Scenariusze](SCENARIO-CATALOG.md) · [FAQ](FAQ.md) · [Samouczek SQLite](examples/sqlite-security/README.md)
 
 Pracuj w prywatnej kopii językowej przygotowanej skryptem prepare_workspace.py. Możesz otworzyć cały folder roboczy jako skarbiec Obsidiana; wtyczki nie są wymagane. Nie używaj starego ZIP v0.1 do sesji v0.2. BLUE i RED pracują osobno. Po JOINT eksportuj PDF i ZIP zgodnie z START-HERE.
+
+## Skrypty
+
+Skrypty uruchamiaj przez `python` (w razie potrzeby `py -3` w Windows). Pełne polecenia i katalogi robocze podano w [START-HERE](START-HERE.md). Walidator sprawdza dokumentację, a nie dostępność celu na żywo ani prawdziwość wyników.
+
+| Skrypt | Przeznaczenie | Kiedy / gdzie |
+|---|---|---|
+| `prepare_workspace.py` | Przygotowanie samodzielnej kopii językowej PL/EN. | Katalog główny templatki, przed inicjalizacją. |
+| `init_team.py` | Inicjalizacja zespołu i sesji; zapis ID oraz metadanych. | Kopia robocza BLUE lub RED, na początku. |
+| `validate.py --phase blue` | Sprawdzenie dokumentacji BLUE i gotowości do przekazania. | Kopia BLUE, przed HANDOVER. |
+| `validate.py --phase handover` | Sprawdzenie zapisu obowiązkowego odbioru przez RED. | Kopia RED, po sprawdzeniu łączności, przed testami. |
+| `validate.py --phase red` | Sprawdzenie dokumentacji RED. | Kopia RED, po testach, przed JOINT. |
+| `join_workspace.py` | Połączenie dokumentacji obu ról w nowej kopii JOINT. | Po zakończeniu BLUE i RED. |
+| `validate.py --phase joint` | Sprawdzenie kompletności i powiązań dokumentacji bez eksportu. | Kopia JOINT, po wspólnym przeglądzie. |
+| `validate.py --submit` | Walidacja i eksport raportu PDF oraz ZIP dokumentacji. | Kopia JOINT, przed oddaniem. |
+| `validate.py --pack` | Walidacja i eksport wyłącznie ZIP. | Kopia JOINT, gdy potrzebne jest tylko archiwum. |
+| `build_example.py` | Przygotowanie pustych kopii szkoleniowych SQLite lub gotowego wzorca; nie służy do zwykłego sparingu. | Katalog główny templatki, podczas samouczka. |

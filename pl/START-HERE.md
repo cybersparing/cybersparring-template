@@ -50,3 +50,5 @@ python scripts/validate.py --submit
 Skrypt waliduje wszystkie rekordy, obowiązkowy HANDOVER i odnośniki; generuje PDF raportu JOINT i ZIP dokumentacji obok joint-work, np. CS-01-S02.pdf i CS-01-S02.zip. PDF zawiera wspólny przegląd, naprawy/retesty i lessons learned. Sprawdź oba pliki przed przesłaniem. --pack tworzy tylko ZIP; --phase joint tylko sprawdza. Validator nie potwierdza prawdziwości dowodów.
 
 [Struktura plików](STUDENT-GUIDE.md) · [FAQ](FAQ.md) · [Przykład SQLite](examples/sqlite-security/WALKTHROUGH.md)
+
+[Zestawienie skryptów i ich przeznaczenia](README.md#skrypty)
