@@ -32,6 +32,7 @@ REF_FIELDS = {"test_case_id", "related_test_ids", "related_step_ids", "related_f
 PLACEHOLDERS = ("[description]", "[uzupełnij]", "[opis]", "[cel", "[co ", "[system", "[metoda", "[wynik", "[fakt", "[ścieżki", "[krótki", "[spodziewany", "[rzeczywisty")
 SKIP_PARTS = {"examples", "pl", "en", ".git", ".obsidian", ".trash", "__pycache__", "sklad-sekcji.yaml", "sklad-sekcji.example.yaml"}
 REFERENCE_DOCS = {
+    "FAQ.md",
     "HANDOVER.md",
     "BLUE.md",
     "JOINT.md",

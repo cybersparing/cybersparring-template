@@ -10,3 +10,6 @@ Use synthetic data and only authorized isolated lab targets. No host, public ser
 ## Mandatory HANDOVER
 
 **Mandatory gate in every scenario and mode.** RED must not start testing before BLUE provides a working target and RED confirms connectivity. If the target is missing or unreachable, mark the round BLOCKED, notify BLUE and the organizer, and resume only after successful acceptance. RED is not responsible for deploying or repairing BLUE's target.
+
+
+[FAQ](FAQ.md)
