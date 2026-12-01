@@ -17,17 +17,21 @@ Only 127.0.0.1:8765, training app and synthetic data. Linux, Python 3.13.5, SQLi
 
 ## BLUE versus RED
 
-| Check | Baseline | After BLUE | After JOINT |
+| Area / weakness | BLUE — status before RED | RED — finding and result | JOINT — assessment and decision |
 |---|---|---|---|
-| /health | 200 | 200 | 200 |
-| /items: valid name | 200, row | 200, row | 200, row |
-| /items: apostrophe | 200, empty | 200, empty | 200, empty |
-| /metadata | 200 | 404 | 404 |
-| /diagnostics | 200 | 200 | 404 |
+| Database path disclosure (`/metadata`) | **Mitigated**: endpoint disabled (HARD-001). | Disclosure not confirmed: HTTP 404 (STEP-002). | Control confirmed within tested scope. |
+| SQLite version and filename disclosure (`/diagnostics`) | **Intentionally retained** (KNOWN-001). | Disclosure detected: HTTP 200 with metadata (FIND-001). | Matches BLUE expectations; remediated and retested (REMED-001). |
+
+**New RED findings not considered by BLUE:** none in this limited exercise. If any occur, append a row with BLUE status ‘not considered’, the FIND ID and the JOINT decision. Do not invent findings to fill the table.
+
 
 Refs: HARD-001, TEST-001, TEST-002, STEP-001, STEP-002, FIND-001, KNOWN-001, REMED-001
 
 HARD-001 was effective for the tested interface. KNOWN-001 matches FIND-001: the deliberately retained disclosure was detected. No unexpected issue in this limited set. The hypothesis of functionality loss was not supported. Full attack-surface coverage was not assessed.
+
+## Functional verification and retest
+
+Separate from the findings comparison: `/health` and valid-name lookup worked at every stage (HTTP 200); a name with an apostrophe returned the correct empty list (HTTP 200). After REMED-001, `/diagnostics` returned HTTP 404. Details: STEP-001 and REMED-001.
 
 ## Risk and recommendations
 FIND-001: low impact in the isolated lab, confirmed disclosure, no basis for CVE attribution. Disabling the endpoint is proportionate. In real deployment separately assess database/directory permissions, backups, library updates, access model, logging and input validation. Parameterization and read-only were baseline properties, not effects of HARD-001.

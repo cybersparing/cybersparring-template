@@ -17,17 +17,21 @@ Wyłącznie 127.0.0.1:8765, aplikacja szkoleniowa, syntetyczne dane. Linux, Pyth
 
 ## Porównanie BLUE i RED
 
-| Sprawdzenie | Stan początkowy | Po BLUE | Po JOINT |
+| Obszar / słabość | BLUE — stan przed RED | RED — ustalenie i wynik | JOINT — ocena i decyzja |
 |---|---|---|---|
-| /health | 200 | 200 | 200 |
-| /items: poprawna nazwa | 200, rekord | 200, rekord | 200, rekord |
-| /items: apostrof | 200, pusto | 200, pusto | 200, pusto |
-| /metadata | 200 | 404 | 404 |
-| /diagnostics | 200 | 200 | 404 |
+| Ujawnianie ścieżki bazy (`/metadata`) | **Zabezpieczono**: wyłączono endpoint (HARD-001). | Nie potwierdzono ujawnienia: HTTP 404 (STEP-002). | Zabezpieczenie potwierdzone w badanym zakresie. |
+| Ujawnianie wersji SQLite i nazwy pliku (`/diagnostics`) | **Celowo pozostawiono** (KNOWN-001). | Wykryto ujawnienie: HTTP 200 z metadanymi (FIND-001). | Zgodność z przewidywaniem BLUE; naprawiono i wykonano retest (REMED-001). |
+
+**Nowe ustalenia RED nieuwzględnione przez BLUE:** brak w tym ograniczonym ćwiczeniu. Gdyby takie wystąpiły, należałoby dopisać wiersz ze statusem BLUE „nie uwzględniono”, identyfikatorem FIND i decyzją JOINT. Nie wymyślamy ustalenia dla zapełnienia tabeli.
+
 
 Refs: HARD-001, TEST-001, TEST-002, STEP-001, STEP-002, FIND-001, KNOWN-001, REMED-001
 
 HARD-001 był skuteczny dla badanego interfejsu. KNOWN-001 odpowiada FIND-001: celowo pozostawione ujawnienie wykryto. Nie stwierdzono nieoczekiwanych problemów w tym ograniczonym zestawie. Hipoteza utraty funkcjonalności po hardeningu nie została potwierdzona. Nie oceniano pokrycia pełnej powierzchni ataku.
+
+## Weryfikacja funkcjonalności i retest
+
+Niezależnie od konfrontacji ustaleń: `/health` i wyszukiwanie poprawnej nazwy działały na wszystkich etapach (HTTP 200); nazwa z apostrofem zwracała poprawną pustą listę (HTTP 200). Po REMED-001 `/diagnostics` zwrócił HTTP 404. Szczegóły: STEP-001 i REMED-001.
 
 ## Ocena ryzyka i rekomendacje
 FIND-001: niski wpływ w izolowanym laboratorium, potwierdzone ujawnienie, brak podstaw do przypisania CVE. Usunięcie endpointu jest proporcjonalne. W rzeczywistym wdrożeniu oddzielnie ocenić uprawnienia pliku i katalogu, kopie zapasowe, aktualizacje biblioteki, model dostępu, logowanie i walidację wejść. Parametryzacja i read-only były stanem początkowym, a nie efektem HARD-001.

@@ -118,7 +118,7 @@ From the repository root:
 python sqlite-blue/scripts/join_workspace.py --blue sqlite-blue --red sqlite-red --output sqlite-joint
 ```
 
-The script validates both roles and matching IDs, then copies records to a new sqlite-joint. Expect JOINT workspace ready. Open that folder. Compare KNOWN-001 with FIND-001 and HARD-001 with RED results. Write the comparison, decisions and limits in joint/joint-review.md.
+The script validates both roles and matching IDs, then copies records to a new sqlite-joint. Expect JOINT workspace ready. Open that folder. Compare KNOWN-001 with FIND-001 and HARD-001 with RED results. In joint/joint-review.md complete the findings comparison table. Complete the table only during JOINT, using BLUE and RED records frozen before disclosure. Include all weaknesses identified by BLUE (including fixed and intentionally retained ones) and every RED finding, including issues BLUE did not consider. Add a separate row for each new RED finding; do not retrospectively change BLUE records. Distinguish BLUE statuses: mitigated, intentionally retained, known but unfixed, not considered; RED statuses: detected, not confirmed in testing, not tested, tested but missed. Include record IDs and the JOINT decision. Absence of a finding does not prove a control is effective.
 
 Stop terminal A with Ctrl+C. In sqlite-blue/examples/sqlite-security/lab/settings.json change expose_diagnostics from true to false and save:
 

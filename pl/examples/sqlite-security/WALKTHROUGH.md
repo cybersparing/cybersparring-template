@@ -124,7 +124,7 @@ W katalogu głównym repozytorium uruchom:
 python sqlite-blue/scripts/join_workspace.py --blue sqlite-blue --red sqlite-red --output sqlite-joint
 ```
 
-Skrypt sprawdza dokumentację ról i zgodność identyfikatorów oraz kopiuje dokumenty do nowego sqlite-joint. Oczekuj JOINT workspace ready. Otwórz nowy katalog. Porównaj KNOWN-001 z FIND-001 i HARD-001 z wynikami RED. W joint/joint-review.md wpisz zestawienie, decyzje i ograniczenia.
+Skrypt sprawdza dokumentację ról i zgodność identyfikatorów oraz kopiuje dokumenty do nowego sqlite-joint. Oczekuj JOINT workspace ready. Otwórz nowy katalog. Porównaj KNOWN-001 z FIND-001 i HARD-001 z wynikami RED. W joint/joint-review.md wypełnij tabelę konfrontacji ustaleń BLUE i RED. Wypełnij tabelę dopiero podczas JOINT, na podstawie zapisów BLUE i RED sporządzonych przed ujawnieniem. Uwzględnij wszystkie słabości rozpoznane przez BLUE (także usunięte i celowo pozostawione) oraz wszystkie ustalenia RED, również te nieuwzględnione przez BLUE. Dla nowych ustaleń RED dodaj osobny wiersz; nie zmieniaj wstecz dokumentacji BLUE. Rozróżnij: zabezpieczono, celowo pozostawiono, znane lecz nienaprawione, nie uwzględniono; po stronie RED: wykryto, nie potwierdzono w teście, nie testowano, nie wykryto mimo testowania. Podaj identyfikatory zapisów i decyzję JOINT. Nie traktuj braku wykrycia jako dowodu skuteczności zabezpieczenia.
 
 W terminalu A zatrzymaj serwer Ctrl+C, w pliku sqlite-blue/examples/sqlite-security/lab/settings.json zmień expose_diagnostics z true na false, zapisz:
 
