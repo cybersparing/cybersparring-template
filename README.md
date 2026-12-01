@@ -12,7 +12,7 @@ CyberSparring to projekt edukacyjny poświęcony praktycznej nauce cyberbezpiecz
 
 HANDOVER jest obowiązkowy niezależnie od trybu. Na poziomie 101 skupiamy się na praktyce, nie na rozbudowanej dokumentacji.
 
-[Strona projektu](https://cybersparring.eu/) · **[Materiały i instrukcje po polsku](pl/README.md)**
+[Strona projektu](https://cybersparing.github.io/) · **[Materiały i instrukcje po polsku](pl/README.md)**
 
 ### Szybki start
 
@@ -57,7 +57,7 @@ CyberSparring is an educational project focused on practical cybersecurity skill
 
 HANDOVER is mandatory in every mode. At level 101, the focus is on hands-on practice rather than elaborate documentation.
 
-[Project website](https://cybersparring.eu/) · **[English learning materials and instructions](en/README.md)**
+[Project website](https://cybersparing.github.io/) · **[English learning materials and instructions](en/README.md)**
 
 ### Quick start
 
