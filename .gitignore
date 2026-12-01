@@ -24,3 +24,6 @@ __pycache__/
 
 # Skład sekcji do PDF
 /sklad-sekcji.yaml
+
+training.sqlite
+training.sqlite-*
