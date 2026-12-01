@@ -5,8 +5,7 @@ team: blue
 session_id: CS-XXXX
 artifact_paths: []
 ---
-# Środowisko i stan początkowy
-- System, aplikacja, wersje, komponenty: [TODO]
-- Instalacja: dokładne polecenia/ustawienia: [TODO]
-- Stan początkowy i weryfikacja funkcjonalności: [TODO]
-- Powierzchnia ataku, ograniczenia, snapshot: [TODO]
+# Środowisko
+- System, aplikacja, wersje: [TODO]
+- Jak uruchomiłem (polecenia/ustawienia): [TODO]
+- Jak sprawdziłem działanie i wynik: [TODO]

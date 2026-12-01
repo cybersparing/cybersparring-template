@@ -5,8 +5,7 @@ team: blue
 session_id: CS-XXXX
 artifact_paths: []
 ---
-# Environment and baseline
-- System, application, versions and components: [TODO]
-- Installation: exact commands/settings: [TODO]
-- Baseline and functional verification: [TODO]
-- Attack surface, limitations, snapshot: [TODO]
+# Environment
+- OS, application, versions: [TODO]
+- How I started it (commands/settings): [TODO]
+- How I checked it and result: [TODO]

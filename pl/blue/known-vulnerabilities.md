@@ -6,10 +6,9 @@ session_id: CS-XXXX
 artifact_paths: []
 no_records: false
 ---
-# Prywatny rejestr znanych słabości
+# Znane i pozostawione słabości
 ## KNOWN-001 — [TODO]
-- Opis i wpływ: [TODO]
-- Celowo pozostawiona? Uzasadnienie: [TODO]
-- Weryfikacja/źródło i plan naprawy: [TODO]
+- Co pozostało i dlaczego (celowo czy nie): [TODO]
+- Jak można naprawić: [TODO]
 
-Jeśli brak, usuń przykładowy rekord, wpisz uzasadnienie i ustaw no_records: true. Zamroź przed RED.
+Jeśli brak, usuń wpis, krótko uzasadnij i ustaw no_records: true.

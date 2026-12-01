@@ -5,13 +5,14 @@ team: blue
 session_id: CS-XXXX
 artifact_paths: []
 ---
-# Dziennik hardeningu
+# Hardening
 ## HARD-001 — [TODO]
-- Cel i stan przed: [TODO]
-- Wykonane polecenia/kliknięcia/ustawienia (przed i po): [TODO]
-- Dokładna procedura weryfikacji: [TODO]
-- Oczekiwany wynik: [TODO]
-- Rzeczywisty wynik i dowód: [TODO]
-- Wniosek, ograniczenia i dalsza decyzja: [TODO]
+**Cel:** [TODO]
 
-Dodaj kolejne rekordy w tym pliku. Krótkie wyniki wklej tutaj.
+**Zmiana (polecenie/ustawienie przed i po):** [TODO]
+
+**Sprawdzenie (polecenie, oczekiwany i rzeczywisty wynik):** [TODO]
+
+**Wniosek:** [TODO]
+
+Dodaj kolejne wpisy w tym pliku.

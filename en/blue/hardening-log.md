@@ -5,13 +5,14 @@ team: blue
 session_id: CS-XXXX
 artifact_paths: []
 ---
-# Hardening log
+# Hardening
 ## HARD-001 — [TODO]
-- Objective and before state: [TODO]
-- Exact commands/clicks/settings (before and after): [TODO]
-- Exact verification procedure: [TODO]
-- Expected output: [TODO]
-- Actual output and evidence: [TODO]
-- Conclusion, limitations and next decision: [TODO]
+**Goal:** [TODO]
 
-Append further records in this file. Paste short outputs here.
+**Change (command/setting before and after):** [TODO]
+
+**Check (command, expected and actual result):** [TODO]
+
+**Conclusion:** [TODO]
+
+Append further entries in this file.

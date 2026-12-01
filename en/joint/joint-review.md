@@ -6,18 +6,18 @@ session_id: CS-XXXX
 artifact_paths: []
 ---
 # JOINT report
-## Executive summary and scope
+## Goal and scope
 [TODO]
-## HANDOVER and methodology
-[TODO]
-## BLUE versus RED — findings comparison
 
-Complete the table only during JOINT, using BLUE and RED records frozen before disclosure. Include all weaknesses identified by BLUE (including fixed and intentionally retained ones) and every RED finding, including issues BLUE did not consider. Add a separate row for each new RED finding; do not retrospectively change BLUE records. Distinguish BLUE statuses: mitigated, intentionally retained, known but unfixed, not considered; RED statuses: detected, not confirmed in testing, not tested, tested but missed. Include record IDs and the JOINT decision. Absence of a finding does not prove a control is effective.
+## BLUE versus RED
+Compare both roles' records from before JOINT. Add rows for new RED findings too. Do not change earlier BLUE records. Distinguish: mitigated, intentionally retained, known but unfixed, not considered. For RED: detected, not confirmed, not tested or missed.
 
-| Area / weakness | BLUE — status before RED | RED — finding and result | JOINT — assessment and decision |
+| Weakness / area | BLUE — before RED | RED — result | JOINT — decision |
 |---|---|---|---|
 | [TODO] | [TODO] | [TODO] | [TODO] |
-## Detected, missed, unexpected findings and false hypotheses
+
+## Result after remediation
 [TODO]
-## Risk, recommendations, decisions and limits
+
+## Conclusion
 [TODO]

@@ -9,8 +9,9 @@ no_records: false
 # Ustalenia RED
 ## FIND-001 — [TODO]
 Refs: STEP-001, TEST-001
-- Potwierdzony fakt lub hipoteza: [TODO]
-- Wpływ, ryzyko, pewność i ograniczenia: [TODO]
-- Dowód oraz rekomendacja: [TODO]
 
-Jeśli brak ustaleń, usuń przykładowy rekord, podaj uzasadnienie i ustaw no_records: true.
+- Co wykryłem: [TODO]
+- Dlaczego to problem: [TODO]
+- Jak można naprawić: [TODO]
+
+Jeśli brak ustaleń, usuń wpis, krótko wyjaśnij i ustaw no_records: true.

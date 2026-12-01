@@ -4,6 +4,10 @@
 
 Use a private language workspace created with prepare_workspace.py. Open the workspace as an Obsidian vault if desired; no plugins required. Do not use the old v0.1 ZIP with v0.2 sessions. BLUE and RED work separately. After JOINT export PDF and ZIP as described in START-HERE.
 
+## CyberSparring 101 — practice first
+
+Aim for about 75% of time on hardening and testing and 25% on reading instructions and documentation. This is a planning guideline, not a grading criterion. Short records are enough. Level 101 does not require formal risk analysis, systematic vulnerability assessment, CVE identification, CVSS scoring or elaborate planning. These belong to level 2 (102). Still identify weaknesses, choose controls and verify their effectiveness.
+
 ## Scripts
 
 Run the scripts with `python` (or `py -3` on Windows if necessary). The paths and complete commands are in [START-HERE](START-HERE.md). The validator checks documentation, not the live target or technical truth of the results.

@@ -5,8 +5,7 @@ team: joint
 session_id: CS-XXXX
 artifact_paths: []
 ---
-# Lessons learned
-- What BLUE learned: [TODO]
-- What RED learned: [TODO]
-- Next round improvements: [TODO]
-- Limitations and collaboration: [TODO]
+# What did we learn?
+- BLUE: [TODO]
+- RED: [TODO]
+- What we will do better next time: [TODO]

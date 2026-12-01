@@ -41,7 +41,7 @@ Po zakończeniu obu ról udostępnijcie sobie prywatne kopie w uzgodniony sposó
 python blue-work/scripts/join_workspace.py --blue blue-work --red red-work --output joint-work
 cd joint-work
 ```
-Skrypt sprawdza role i sesję, kopiuje zapisy BLUE i RED oraz przyjęte common z RED, tworzy nową kopię JOINT i ustawia oba ID zespołów. Wynik: JOINT workspace ready. Uzupełnij joint/joint-review.md, remediation-log.md i lessons-learned.md oraz rzeczywiste daty w session.yaml. Skopiuj sklad-sekcji.example.yaml jako sklad-sekcji.yaml i wpisz skład obu ról (pozostaje lokalnie poza PDF).
+Skrypt sprawdza role i sesję, kopiuje zapisy BLUE i RED oraz przyjęte common z RED, tworzy nową kopię JOINT i ustawia oba ID zespołów. Wynik: JOINT workspace ready. Uzupełnij joint/joint-review.md, remediation-log.md i lessons-learned.md oraz rzeczywiste daty w session.yaml. Skopiuj sklad-sekcji.example.yaml jako sklad-sekcji.yaml i wpisz skład obu ról (nazwiska trafią na okładkę PDF; plik YAML nie trafia do ZIP).
 
 ## 5. Oddanie
 ```bash

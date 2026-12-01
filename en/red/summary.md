@@ -5,7 +5,7 @@ team: red
 session_id: CS-XXXX
 artifact_paths: []
 ---
-# RED summary — before JOINT
-- Test coverage, results and limitations: [TODO]
-- Key findings: [TODO]
-- Frozen revision/date: [TODO]
+# RED summary
+What was checked and found: [TODO]
+
+2–3 sentences are enough.

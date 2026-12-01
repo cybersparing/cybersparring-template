@@ -6,18 +6,18 @@ session_id: CS-XXXX
 artifact_paths: []
 ---
 # Raport JOINT
-## Podsumowanie i zakres
+## Cel i zakres
 [TODO]
-## HANDOVER i metodologia
-[TODO]
-## Konfrontacja ustaleń BLUE i RED
 
-Wypełnij tabelę dopiero podczas JOINT, na podstawie zapisów BLUE i RED sporządzonych przed ujawnieniem. Uwzględnij wszystkie słabości rozpoznane przez BLUE (także usunięte i celowo pozostawione) oraz wszystkie ustalenia RED, również te nieuwzględnione przez BLUE. Dla nowych ustaleń RED dodaj osobny wiersz; nie zmieniaj wstecz dokumentacji BLUE. Rozróżnij: zabezpieczono, celowo pozostawiono, znane lecz nienaprawione, nie uwzględniono; po stronie RED: wykryto, nie potwierdzono w teście, nie testowano, nie wykryto mimo testowania. Podaj identyfikatory zapisów i decyzję JOINT. Nie traktuj braku wykrycia jako dowodu skuteczności zabezpieczenia.
+## Porównanie BLUE i RED
+Porównaj zapisy obu stron sprzed JOINT. Dopisz wiersze również dla nowych ustaleń RED. Nie zmieniaj wcześniejszych zapisów BLUE. Rozróżnij: zabezpieczono, celowo pozostawiono, znane lecz nienaprawione, nie uwzględniono. Po stronie RED: wykryto, nie potwierdzono, nie testowano lub przeoczono.
 
-| Obszar / słabość | BLUE — stan przed RED | RED — ustalenie i wynik | JOINT — ocena i decyzja |
+| Słabość / obszar | BLUE — przed RED | RED — wynik | JOINT — decyzja |
 |---|---|---|---|
 | [TODO] | [TODO] | [TODO] | [TODO] |
-## Ustalenia: wykryte, przeoczone, nieoczekiwane, błędne hipotezy
+
+## Wynik po naprawie
 [TODO]
-## Ryzyko, rekomendacje, decyzje i ograniczenia
+
+## Wniosek
 [TODO]

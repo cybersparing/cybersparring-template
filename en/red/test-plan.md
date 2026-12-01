@@ -5,8 +5,9 @@ team: red
 session_id: CS-XXXX
 artifact_paths: []
 ---
-# Test plan — before execution
+# Plan before testing
 ## TEST-001 — [TODO]
-- Hypothesis and objective: [TODO]
-- Planned method/tool: [TODO]
-- Verification criterion and limits: [TODO]
+- What I want to check: [TODO]
+- How I will check it and what I expect: [TODO]
+
+A short plan is enough at level 101. Add further tests in this file.

@@ -4,6 +4,10 @@
 
 Pracuj w prywatnej kopii językowej przygotowanej skryptem prepare_workspace.py. Możesz otworzyć cały folder roboczy jako skarbiec Obsidiana; wtyczki nie są wymagane. Nie używaj starego ZIP v0.1 do sesji v0.2. BLUE i RED pracują osobno. Po JOINT eksportuj PDF i ZIP zgodnie z START-HERE.
 
+## CyberSparring 101 — przede wszystkim praktyka
+
+Orientacyjnie 75% czasu przeznacz na utwardzanie i testowanie, a 25% na czytanie instrukcji i dokumentację. To wskazówka organizacyjna, nie kryterium oceniania. Krótkie zapisy wystarczą. Na poziomie 101 nie wymagamy formalnej analizy ryzyka, systematycznej analizy podatności, identyfikacji CVE, punktacji CVSS ani rozbudowanego planowania. Te zagadnienia należą do poziomu 2 (102). Nadal rozpoznawaj słabości, dobieraj zabezpieczenia i sprawdzaj ich działanie.
+
 ## Skrypty
 
 Skrypty uruchamiaj przez `python` (w razie potrzeby `py -3` w Windows). Pełne polecenia i katalogi robocze podano w [START-HERE](START-HERE.md). Walidator sprawdza dokumentację, a nie dostępność celu na żywo ani prawdziwość wyników.

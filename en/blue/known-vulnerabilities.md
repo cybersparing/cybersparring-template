@@ -6,10 +6,9 @@ session_id: CS-XXXX
 artifact_paths: []
 no_records: false
 ---
-# Private known-weakness record
+# Known and retained weaknesses
 ## KNOWN-001 — [TODO]
-- Description and impact: [TODO]
-- Intentionally retained? Rationale: [TODO]
-- Verification/source and remediation plan: [TODO]
+- What remains and why (intentional or not): [TODO]
+- Possible fix: [TODO]
 
-If none, remove the sample record, justify and set no_records: true. Freeze before RED.
+If none, remove the entry, briefly explain and set no_records: true.

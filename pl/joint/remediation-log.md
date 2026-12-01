@@ -6,12 +6,12 @@ session_id: CS-XXXX
 artifact_paths: []
 no_records: false
 ---
-# Dziennik napraw i retestów
+# Naprawa i ponowny test
 ## REMED-001 — [TODO]
 Refs: FIND-001
-- Decyzja, wykonawca (rola) i czas: [TODO]
-- Dokładna zmiana/polecenie: [TODO]
-- Dokładny retest, oczekiwany i rzeczywisty wynik: [TODO]
-- Wniosek i pozostałe ryzyko: [TODO]
 
-Jeżeli brak napraw, usuń rekord, uzasadnij i ustaw no_records: true.
+- Co zmieniono (polecenie/ustawienie): [TODO]
+- Jak sprawdzono i jaki był wynik: [TODO]
+- Wniosek: [TODO]
+
+Jeśli nie było napraw, usuń wpis, krótko wyjaśnij i ustaw no_records: true.

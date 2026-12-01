@@ -41,7 +41,7 @@ After both roles finish, share private copies as agreed. From the directory cont
 python blue-work/scripts/join_workspace.py --blue blue-work --red red-work --output joint-work
 cd joint-work
 ```
-The script checks roles/session, copies BLUE and RED records and accepted common from RED, creates a new JOINT workspace and sets both team IDs. Expected: JOINT workspace ready. Complete joint/joint-review.md, remediation-log.md and lessons-learned.md and actual dates in session.yaml. Copy sklad-sekcji.example.yaml as sklad-sekcji.yaml and enter role rosters (local except for PDF).
+The script checks roles/session, copies BLUE and RED records and accepted common from RED, creates a new JOINT workspace and sets both team IDs. Expected: JOINT workspace ready. Complete joint/joint-review.md, remediation-log.md and lessons-learned.md and actual dates in session.yaml. Copy sklad-sekcji.example.yaml as sklad-sekcji.yaml and enter role rosters (names appear on the PDF cover; the YAML file is excluded from ZIP).
 
 ## 5. Submit
 ```bash

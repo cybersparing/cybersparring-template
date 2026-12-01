@@ -85,7 +85,7 @@ Dla aplikacji WWW sprawdź z RED lub hosta (Host-only) rzeczywisty adres i port 
 
 ## 6. Dowód przygotowania środowiska
 
-W dokumentacji `common/` zapisz tryb i nazwę sieci, przydział IP, role VM, wynik sprawdzenia konfiguracji i dostępności wymaganej usługi. Dołącz zrzut ustawień sieci lub wynik poleceń. Nie ujawniaj sekretów ani zbędnych danych hosta.
+W `blue/environment.md` zapisz ustawienia VM i wyniki sprawdzenia. W `common/handover.md` podaj tylko dane potrzebne RED do połączenia i wynik odbioru. Krótki wynik polecenia wystarczy; zrzut ekranu jest opcjonalny. Nie ujawniaj sekretów ani zbędnych danych hosta.
 
 Przed sparingiem wykonaj snapshot. Aktualizacje i instalację pakietów przeprowadź przed etapem testów, przy użyciu kontrolowanego dostępu do Internetu; następnie odłącz kartę NAT. Nie wystawiaj celowo podatnych systemów do sieci publicznych.
 

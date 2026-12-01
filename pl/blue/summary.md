@@ -5,7 +5,7 @@ team: blue
 session_id: CS-XXXX
 artifact_paths: []
 ---
-# Podsumowanie BLUE — przed JOINT
-- Wykonane zabezpieczenia i wyniki: [TODO]
-- Pozostałe ryzyko, ograniczenia: [TODO]
-- Zamrożona rewizja/data: [TODO]
+# Podsumowanie BLUE
+Co zabezpieczono, co pozostawiono i czy aplikacja działa: [TODO]
+
+Wystarczą 2–3 zdania. Nie powtarzaj poleceń i wyników.

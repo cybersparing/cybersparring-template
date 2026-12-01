@@ -6,12 +6,12 @@ session_id: CS-XXXX
 artifact_paths: []
 no_records: false
 ---
-# Remediation and retest log
+# Fix and retest
 ## REMED-001 — [TODO]
 Refs: FIND-001
-- Decision, role and time: [TODO]
-- Exact change/command: [TODO]
-- Exact retest, expected and actual output: [TODO]
-- Conclusion and residual risk: [TODO]
 
-If no remediation, remove record, justify and set no_records: true.
+- What changed (command/setting): [TODO]
+- How it was checked and the result: [TODO]
+- Conclusion: [TODO]
+
+If no fixes, remove the entry, briefly explain and set no_records: true.

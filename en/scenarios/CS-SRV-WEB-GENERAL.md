@@ -1,11 +1,31 @@
 ---
 id: CS-SRV-WEB-GENERAL
+part: null
+level: 1
 mode: semi-structured
-level: null
 version: 1.0.0
 ---
 # CS-SRV-WEB-GENERAL — Web Server Security
 
-Deploy a suitable server in an isolated BLUE VM and preserve required functionality. Analyze: Inventory, updates, permissions, exposed resources, administrative interfaces, TLS, HTTP headers, errors and logs.
+**Level 101.** Deploy a web server and a simple page or app.
 
-BLUE records baseline, implements justified controls, verifies security and functionality, records evidence and rollback. Follow [HANDOVER](../HANDOVER.md). RED independently verifies applicable areas without private BLUE documentation. JOINT compares findings and residual risks, proposes remediation and retests. Justify N/A; mark unverified results. Follow [student guide](../STUDENT-GUIDE.md). Organizer sets schedule and submission.
+## Areas to check
+- Updates and unnecessary modules
+- Process, file and directory permissions
+- Resource and admin-interface access
+- HTTP/TLS, headers, errors and logs
+
+## BLUE
+Deploy the target in an isolated VM. For each area, check whether it applies. Choose and implement controls, verify them and check that the system still works. If an area does not apply, briefly record N/A and why. You may retain a weakness if the organizer permits; record it privately.
+
+## HANDOVER
+Provide a working service address according to [HANDOVER](../HANDOVER.md). RED confirms availability.
+
+## RED
+Independently check the listed areas. Record a short plan, commands, results and findings. Do not assume access to private BLUE configuration.
+
+## JOINT
+Compare results, agree fixes, retest and record lessons.
+
+## Documentation
+Follow the [student guide](../STUDENT-GUIDE.md) and [lab setup](../LAB-SETUP.md). Formal risk analysis, CVE and CVSS are not required. Organizer sets scope and dates. Authorized lab only.

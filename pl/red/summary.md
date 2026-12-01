@@ -5,7 +5,7 @@ team: red
 session_id: CS-XXXX
 artifact_paths: []
 ---
-# Podsumowanie RED — przed JOINT
-- Pokrycie testów, wyniki i ograniczenia: [TODO]
-- Najważniejsze ustalenia: [TODO]
-- Zamrożona rewizja/data: [TODO]
+# Podsumowanie RED
+Co sprawdzono i co wykryto: [TODO]
+
+Wystarczą 2–3 zdania.

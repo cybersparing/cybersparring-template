@@ -2,6 +2,10 @@
 
 BLUE and RED are active, equal partners. The aim is learning and improving security, not winning.
 
+## CyberSparring 101 — practice first
+
+Aim for about 75% of time on hardening and testing and 25% on reading instructions and documentation. This is a planning guideline, not a grading criterion. Short records are enough. Level 101 does not require formal risk analysis, systematic vulnerability assessment, CVE identification, CVSS scoring or elaborate planning. These belong to level 2 (102). Still identify weaknesses, choose controls and verify their effectiveness.
+
 ## 1. Workflow
 BLUE → HANDOVER → RED → JOINT → report. HANDOVER is always mandatory. An unreachable target blocks the round; RED does not deploy or repair BLUE's target. Freeze private BLUE records and configuration before RED. RED prepares a test plan before testing and logs actual actions separately. JOINT discloses both records, compares findings, agrees remediation and retests.
 
@@ -25,8 +29,8 @@ BLUE → HANDOVER → RED → JOINT → report. HANDOVER is always mandatory. An
 
 Common is shared from the start: logistics and necessary connectivity only. Do not disclose architecture, controls or intentional weaknesses unless the scenario requires them. BLUE and RED need separate private copies; directories alone do not provide confidentiality. JOINT receives both sets after testing.
 
-## 3. Reproducibility
-Use one file per activity and append headings `## HARD-001 — ...`, `## STEP-001 — ...`, etc. Keep IDs and chronology; no file per step. Record objective, before state, exact command and parameters or GUI menu/options/values, changed file and before/after settings, exact verification, expected and actual output, interpretation, limits and next decision. Never record secrets. If no records are needed, justify it and set `no_records: true` only in permitted files. Record cross-references on their own line, e.g. `Refs: HARD-001, TEST-001`. Preserve YAML field names. Paste short outputs into Markdown; place long outputs, screenshots or configuration in artifacts/ with relative links or artifact_paths. Do not duplicate evidence; attachments are optional.
+## 3. How to document
+Write short notes as you work. For each change or test, record what and why, the exact command or setting (before and after if changed), how you checked it, actual result and a one-sentence conclusion. Do not repeat outputs in summaries. Append headings in the same file, e.g. `## HARD-002 — ...`. Link records with `Refs: HARD-001`. Preserve YAML field names. If there are no findings or fixes, remove the sample entry, briefly explain why and set `no_records: true` in the relevant file. Paste short outputs into Markdown; place larger attachments in artifacts/ and link them. Never record secrets. Attachments are optional.
 
 ## 4. Modes
 guided — prescribed methods; structured — specific tasks; semi-structured — area and goals, independent methods; freestyle — independent discovery in the authorized lab. A semi-structured scenario may specify freestyle RED. General Rules of Engagement always apply.

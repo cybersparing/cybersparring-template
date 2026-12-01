@@ -2,6 +2,10 @@
 
 BLUE i RED są aktywnymi, równorzędnymi partnerami. Celem jest poprawa bezpieczeństwa i nauka, nie wygrana.
 
+## CyberSparring 101 — przede wszystkim praktyka
+
+Orientacyjnie 75% czasu przeznacz na utwardzanie i testowanie, a 25% na czytanie instrukcji i dokumentację. To wskazówka organizacyjna, nie kryterium oceniania. Krótkie zapisy wystarczą. Na poziomie 101 nie wymagamy formalnej analizy ryzyka, systematycznej analizy podatności, identyfikacji CVE, punktacji CVSS ani rozbudowanego planowania. Te zagadnienia należą do poziomu 2 (102). Nadal rozpoznawaj słabości, dobieraj zabezpieczenia i sprawdzaj ich działanie.
+
 ## 1. Przebieg
 BLUE → HANDOVER → RED → JOINT → raport. HANDOVER jest obowiązkowy zawsze. Jeśli punkt wejścia nie działa, runda ma status BLOCKED; RED nie wdraża ani nie naprawia celu BLUE. Przed RED zamroź prywatne zapisy BLUE i konfigurację. RED przygotowuje plan przed testami i zapisuje rzeczywisty przebieg oddzielnie. JOINT ujawnia oba zestawy informacji, porównuje wyniki, uzgadnia naprawy i retesty.
 
@@ -25,8 +29,8 @@ BLUE → HANDOVER → RED → JOINT → raport. HANDOVER jest obowiązkowy zawsz
 
 Common jest wspólny od początku: tylko organizacja i informacje niezbędne do połączenia. Nie ujawniaj architektury, zabezpieczeń ani celowych słabości, jeśli nie wymaga tego scenariusz. BLUE i RED mają odrębne prywatne kopie; katalogi w tym samym repozytorium nie zapewniają poufności. JOINT otrzymuje oba zbiory dopiero po testach.
 
-## 3. Odtwarzalność
-W jednym pliku na rodzaj pracy dodawaj kolejne nagłówki `## HARD-001 — ...`, `## STEP-001 — ...` itd. Nie twórz pliku na każdy krok. Zachowuj numery i chronologię. Dla każdej czynności: cel, stan przed, dokładne polecenie i parametry lub ścieżka GUI (menu, opcje, wartości), zmieniony plik/parametr przed i po, sposób sprawdzenia, oczekiwany i rzeczywisty wynik, interpretacja, ograniczenia i następna decyzja. Nie zapisuj sekretów. Gdy nic nie wykryto, podaj uzasadnienie i ustaw `no_records: true` wyłącznie w dozwolonych plikach. Referencje zapisuj w osobnym wierszu np. `Refs: HARD-001, TEST-001`. Nie zmieniaj nazw pól YAML. Krótki wynik wklej do Markdown. Dłuższy wynik, zrzut lub konfigurację umieść w artifacts/ i dodaj względny link lub ścieżkę w artifact_paths. Nie duplikuj dowodów. Nie wymaga się żadnych załączników, jeśli zapis w dokumencie wystarcza.
+## 3. Jak dokumentować
+Zapisuj na bieżąco, krótko. Dla każdej zmiany lub testu wystarczy: co i dlaczego robisz, dokładne polecenie lub ustawienie (przed i po, jeśli zmieniasz), jak sprawdzasz, rzeczywisty wynik i jednozdaniowy wniosek. Nie powtarzaj wyników w podsumowaniach. Dodawaj kolejne nagłówki w tym samym pliku, np. `## HARD-002 — ...`. Powiązania zapisuj jako `Refs: HARD-001`. Nie zmieniaj nazw pól YAML. Gdy nie ma ustaleń lub napraw, usuń przykładowy wpis, napisz krótko dlaczego i ustaw `no_records: true` w odpowiednim pliku. Krótkie wyniki wklej do Markdown; większe załączniki umieszczaj w artifacts/ i linkuj. Nie zapisuj sekretów. Załączniki nie są obowiązkowe.
 
 ## 4. Tryby
 guided — określone metody; structured — konkretne zadania; semi-structured — obszar i cele, samodzielny dobór metod; freestyle — samodzielne rozpoznanie w autoryzowanym laboratorium. Scenariusz semi-structured może przewidywać freestyle RED. Ogólne Rules of Engagement obowiązują zawsze.
