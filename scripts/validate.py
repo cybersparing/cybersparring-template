@@ -25,13 +25,14 @@ DOCS = {
     "joint/lessons-learned.md": ("lessons_learned", "joint"),
     "joint/remediation/REMED-001.md": ("remediation", "joint"),
 }
-VALID_TYPES = {x[0] for x in DOCS.values()} | {"rules"}
+VALID_TYPES = {x[0] for x in DOCS.values()} | {"rules", "handover", "known_vulnerabilities"}
 ID_PATTERN = re.compile(r"^[A-Z][A-Z0-9-]*-\d{3}$")
 REQUIRED = {"schema", "type", "team", "id", "session_id"}
 REF_FIELDS = {"test_case_id", "related_test_ids", "related_step_ids", "related_finding_ids", "related_hardening_ids"}
-PLACEHOLDERS = ("[uzupełnij]", "[opis]", "[cel", "[co ", "[system", "[metoda", "[wynik", "[fakt", "[ścieżki", "[krótki", "[spodziewany", "[rzeczywisty")
-SKIP_PARTS = {".git", ".obsidian", ".trash", "__pycache__", "sklad-sekcji.yaml", "sklad-sekcji.example.yaml"}
+PLACEHOLDERS = ("[description]", "[uzupełnij]", "[opis]", "[cel", "[co ", "[system", "[metoda", "[wynik", "[fakt", "[ścieżki", "[krótki", "[spodziewany", "[rzeczywisty")
+SKIP_PARTS = {"pl", "en", ".git", ".obsidian", ".trash", "__pycache__", "sklad-sekcji.yaml", "sklad-sekcji.example.yaml"}
 REFERENCE_DOCS = {
+    "HANDOVER.md",
     "BLUE.md",
     "JOINT.md",
     "LAB-SETUP.md",
@@ -104,7 +105,7 @@ def main():
         if any(part in SKIP_PARTS for part in p.relative_to(ROOT).parts):
             continue
         rel = p.relative_to(ROOT).as_posix()
-        if rel == "README.md" or rel.endswith("/README.md") or rel in REFERENCE_DOCS:
+        if rel == "README.md" or rel.endswith("/README.md") or rel in REFERENCE_DOCS or rel.startswith("scenarios/"):
             continue
         try:
             data, body = read_frontmatter(p)
